@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameInfo>
-  <!-- Registers WW2 Overhaul as an explicit Ruleset in the Create Game / Advanced Setup menu -->
   <RuleSets>
     <Row>
       <RuleSetType>RULESET_WW2</RuleSetType>
@@ -11,4 +10,84 @@
       <SortIndex>25</SortIndex>
     </Row>
   </RuleSets>
+
+  <RulesetDomainOverrides>
+    <Row Ruleset="RULESET_WW2" ParameterId="GameStartEra" Domain="WW2Eras"/>
+    <Row Ruleset="RULESET_WW2" ParameterId="Map" Domain="WW2Maps"/>
+    <!-- Force civ picker to only show WW2 civs (no Persia, no Rome, etc.) -->
+    <Row Ruleset="RULESET_WW2" ParameterId="CivilizationPlayer" Domain="WW2Players"/>
+  </RulesetDomainOverrides>
+
+  <DomainValues>
+    <Row Domain="WW2Eras" Value="ERA_INDUSTRIAL" Name="LOC_ERA_NAME_INDUSTRIAL" Description="LOC_ERA_INDUSTRIAL_DESCRIPTION" SortIndex="10"/>
+    <Row Domain="WW2Eras" Value="ERA_MODERN"     Name="LOC_ERA_NAME_MODERN"     Description="LOC_ERA_MODERN_DESCRIPTION"     SortIndex="20"/>
+
+    <!-- Europe map is the only map offered under WW2 ruleset -->
+    <Row Domain="WW2Maps" Value="WW2_Europe.lua" Name="LOC_MAP_WW2_EUROPE_NAME" Description="LOC_MAP_WW2_EUROPE_DESCRIPTION" SortIndex="10"/>
+
+    <!-- WW2 civ domain: only historically appropriate nations on the Europe theatre map -->
+    <!-- Major Allied Powers -->
+    <Row Domain="WW2Players" Value="CIVILIZATION_ENGLAND"     Name="LOC_CIVILIZATION_ENGLAND_NAME"     SortIndex="10"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_FRANCE"      Name="LOC_CIVILIZATION_FRANCE_NAME"      SortIndex="20"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_RUSSIA"      Name="LOC_CIVILIZATION_RUSSIA_NAME"      SortIndex="30"/>
+    <!-- Major Axis Powers -->
+    <Row Domain="WW2Players" Value="CIVILIZATION_GERMANY"     Name="LOC_CIVILIZATION_GERMANY_NAME"     SortIndex="40"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_ROME"        Name="LOC_CIVILIZATION_ROME_NAME"        SortIndex="50"/>
+    <!-- European nations -->
+    <Row Domain="WW2Players" Value="CIVILIZATION_POLAND"      Name="LOC_CIVILIZATION_POLAND_NAME"      SortIndex="60"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_HUNGARY"     Name="LOC_CIVILIZATION_HUNGARY_NAME"     SortIndex="70"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_SPAIN"       Name="LOC_CIVILIZATION_SPAIN_NAME"       SortIndex="80"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_NETHERLANDS" Name="LOC_CIVILIZATION_NETHERLANDS_NAME" SortIndex="90"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_NORWAY"      Name="LOC_CIVILIZATION_NORWAY_NAME"      SortIndex="100"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_SWEDEN"      Name="LOC_CIVILIZATION_SWEDEN_NAME"      SortIndex="110"/>
+    <Row Domain="WW2Players" Value="CIVILIZATION_GREECE"      Name="LOC_CIVILIZATION_GREECE_NAME"      SortIndex="120"/>
+    <!-- Serbia / Yugoslavia from Serbia Civ Pack -->
+    <Row Domain="WW2Players" Value="CIVILIZATION_SERBIA"         Name="LOC_CIVILIZATION_SERBIA_NAME"         SortIndex="130"/>
+    <!-- WW2 built-in Yugoslavia (fallback if Serbia Pack absent) -->
+    <Row Domain="WW2Players" Value="CIVILIZATION_WW2_YUGOSLAVIA" Name="LOC_CIVILIZATION_WW2_YUGOSLAVIA_NAME" SortIndex="140"/>
+  </DomainValues>
+
+  <ConfigurationUpdates>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="GAME_START_ERA" TargetValue="ERA_INDUSTRIAL" Hash="1"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Map" TargetId="MAP_SCRIPT" TargetValue="WW2_Europe.lua" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Map" TargetId="MAP_SIZE" TargetValue="MAPSIZE_LARGE" Hash="1"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="GAME_NO_GOODY_HUTS" TargetValue="1" Hash="0"/>
+    <!-- Victory conditions: Domination only -->
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_DOMINATION" TargetValue="1" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_CULTURE" TargetValue="0" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_SCIENCE" TargetValue="0" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_RELIGIOUS" TargetValue="0" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_DIPLOMATIC" TargetValue="0" Hash="0"/>
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="VICTORY_SCORE" TargetValue="0" Hash="0"/>
+    <!-- Force city-states to 0 -->
+    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
+         TargetGroup="Game" TargetId="CITY_STATE_COUNT" TargetValue="0" Hash="0"/>
+  </ConfigurationUpdates>
+
+  <Parameters>
+    <Row Key1="Ruleset" Key2="RULESET_WW2"
+         ParameterId="GameStartEra"
+         Name="LOC_GAME_START_ERA"
+         Description="LOC_WW2_START_ERA_LOCKED_DESC"
+         Domain="WW2Eras"
+         DefaultValue="ERA_INDUSTRIAL"
+         ConfigurationGroup="Game"
+         ConfigurationId="GAME_START_ERA"
+         ValueNameConfigurationId="GAME_START_ERA_NAME"
+         Hash="1"
+         GroupId="GameOptions"
+         ReadOnly="1"
+         SortIndex="60"/>
+    <!-- REMOVED: WW2_ARMY_DOCTRINE parameter (now handled as in-game unit selection) -->
+  </Parameters>
 </GameInfo>

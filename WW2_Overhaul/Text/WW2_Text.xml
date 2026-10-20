@@ -14,6 +14,13 @@
     <Replace Tag="LOC_CITY_NAME_SARAJEVO" Language="en_US"><Text>Sarajevo</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_SKOPJE" Language="en_US"><Text>Skopje</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_LJUBLJANA" Language="en_US"><Text>Ljubljana</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_NOVI_SAD" Language="en_US"><Text>Novi Sad</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_NIS" Language="en_US"><Text>Nis</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_SPLIT" Language="en_US"><Text>Split</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_DUBROVNIK" Language="en_US"><Text>Dubrovnik</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_PODGORICA" Language="en_US"><Text>Podgorica</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_PRISTINA" Language="en_US"><Text>Pristina</Text></Replace>
+    <Replace Tag="LOC_CITY_NAME_BANJA_LUKA" Language="en_US"><Text>Banja Luka</Text></Replace>
 
     <Replace Tag="LOC_POLICY_WW2_WAR_ECONOMY_NAME" Language="en_US"><Text>War Economy</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_WAR_ECONOMY_DESCRIPTION" Language="en_US"><Text>+20% unit Production, +15% building Production.</Text></Replace>
@@ -31,7 +38,6 @@
     <Replace Tag="LOC_POLICY_WW2_BLITZ_DOCTRINE_DESCRIPTION" Language="en_US"><Text>+2 Movement, +5 CS attacking.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ATTRITION_WAR_NAME" Language="en_US"><Text>War of Attrition</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ATTRITION_WAR_DESCRIPTION" Language="en_US"><Text>+7 Combat Strength.</Text></Replace>
-
     <Replace Tag="LOC_POLICY_WW2_JOIN_GERMANY_NAME" Language="en_US"><Text>Join Germany</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_JOIN_GERMANY_DESCRIPTION" Language="en_US"><Text>You keep your territory and can build on it, but you cannot raise an independent army (-100% unit Production). You are under German military authority.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_JOIN_USSR_NAME" Language="en_US"><Text>Join USSR</Text></Replace>
@@ -42,13 +48,13 @@
     <Replace Tag="LOC_POLICY_WW2_COMINTERN_DESCRIPTION" Language="en_US"><Text>Cooperate with the Soviet sphere without giving up your army. +10% Science, +15% unit Production, +5 CS.</Text></Replace>
 
     <Replace Tag="LOC_WW2_ARMY_DOCTRINE_NAME" Language="en_US"><Text>Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_WW2_ARMY_DOCTRINE_DESC" Language="en_US"><Text>Global army doctrine.</Text></Replace>
+    <Replace Tag="LOC_WW2_ARMY_DOCTRINE_DESC" Language="en_US"><Text>Global army doctrine for all combat units.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_LIGHT_NAME" Language="en_US"><Text>Light Army</Text></Replace>
-    <Replace Tag="LOC_WW2_ARMY_LIGHT_DESC" Language="en_US"><Text>+3 CS.</Text></Replace>
+    <Replace Tag="LOC_WW2_ARMY_LIGHT_DESC" Language="en_US"><Text>+3 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_MEDIUM_NAME" Language="en_US"><Text>Medium Army</Text></Replace>
-    <Replace Tag="LOC_WW2_ARMY_MEDIUM_DESC" Language="en_US"><Text>+7 CS (default).</Text></Replace>
+    <Replace Tag="LOC_WW2_ARMY_MEDIUM_DESC" Language="en_US"><Text>+7 Combat Strength (default).</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_HEAVY_NAME" Language="en_US"><Text>Heavy Army</Text></Replace>
-    <Replace Tag="LOC_WW2_ARMY_HEAVY_DESC" Language="en_US"><Text>+14 CS.</Text></Replace>
+    <Replace Tag="LOC_WW2_ARMY_HEAVY_DESC" Language="en_US"><Text>+14 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_LIGHT_NAME" Language="en_US"><Text>Light Army Doctrine</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_LIGHT_DESCRIPTION" Language="en_US"><Text>+3 CS.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_MEDIUM_NAME" Language="en_US"><Text>Medium Army Doctrine</Text></Replace>
@@ -60,7 +66,20 @@
     <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_DESCRIPTION" Language="en_US"><Text>Builder improvement. +1 Production, +1 Gold.</Text></Replace>
     <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_NAME" Language="en_US"><Text>Supply Depot</Text></Replace>
     <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_DESCRIPTION" Language="en_US"><Text>City building (regional). +8 heal, +3 CS, +3 Production.</Text></Replace>
+
     <Replace Tag="LOC_RULESET_WW2_NAME" Language="en_US"><Text>WW2 Overhaul</Text></Replace>
-    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Language="en_US"><Text>World War II overhaul ruleset featuring deep Industrial start, diplomatic absorption and join mechanics, army doctrines, stubbornness, supply depots, and delayed nuclear tech.</Text></Replace>
+    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Language="en_US"><Text>HOI4-style WW2: Europe + North Africa map, Industrial start, Domination only, hard science, oil, supply, army doctrine, stubbornness, join/absorb diplomacy. Works with Serbia Civilization Pack.</Text></Replace>
+    <Replace Tag="LOC_WW2_START_ERA_LOCKED_DESC" Language="en_US"><Text>WW2 Overhaul locks the start to the Industrial Era.</Text></Replace>
+
+    <Replace Tag="LOC_MAP_WW2_EUROPE_NAME" Language="en_US"><Text>WW2 Europe</Text></Replace>
+    <Replace Tag="LOC_MAP_WW2_EUROPE_DESCRIPTION" Language="en_US"><Text>Europe theatre plus North Africa coast. Africa is resource-rich (oil, metals, luxuries) but flat and weak for industry/military. No Anatolia. Historical starts for major powers and Serbia.</Text></Replace>
+
+    <!-- Army Doctrine policy cards (Military slot — swap to change ALL unit production & CS) -->
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_NAME" Language="en_US"><Text>Light Army Doctrine</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_DESCRIPTION" Language="en_US"><Text>-30% unit Production cost, -5 Combat Strength for all units. Build armies fast and cheap — sacrifice firepower for speed.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_NAME" Language="en_US"><Text>Standard Army Doctrine</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_DESCRIPTION" Language="en_US"><Text>+5% unit Production, +5 Combat Strength. Balanced doctrine for general warfare.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_NAME" Language="en_US"><Text>Heavy Army Doctrine</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_DESCRIPTION" Language="en_US"><Text>+50% unit Production cost, +15 Combat Strength for all units. Every unit takes longer to build but is devastatingly powerful on the battlefield.</Text></Replace>
   </LocalizedText>
 </GameData>
