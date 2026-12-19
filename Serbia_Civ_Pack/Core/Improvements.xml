@@ -27,6 +27,14 @@
     <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_SNOW_HILLS"/>
   </Improvement_ValidTerrains>
 
+  <Improvement_ValidAdjacentTerrains>
+    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_GRASS_MOUNTAIN"/>
+    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_PLAINS_MOUNTAIN"/>
+    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_DESERT_MOUNTAIN"/>
+    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_TUNDRA_MOUNTAIN"/>
+    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_SNOW_MOUNTAIN"/>
+  </Improvement_ValidAdjacentTerrains>
+
   <Improvement_ValidBuildUnits>
     <Row ImprovementType="IMPROVEMENT_SPOMENIK" UnitType="UNIT_BUILDER"/>
   </Improvement_ValidBuildUnits>

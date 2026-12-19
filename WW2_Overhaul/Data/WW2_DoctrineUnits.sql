@@ -39,40 +39,37 @@ INSERT OR IGNORE INTO Policies (PolicyType, Name, Description, PrereqCivic, Gove
 
 --------------------------------------------------------------------
 -- 3. Modifiers
--- Note: MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PRODUCTION takes a % amount.
--- Negative = cheaper, positive = more expensive.
+-- Note: MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PRODUCTION is a % Production bonus.
+-- Positive = faster/cheaper units, negative = slower/more expensive units.
 -- MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH adjusts flat CS.
 --------------------------------------------------------------------
 INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-  -- Light: cheaper production
+  -- Light: faster production, weaker units
   ('WW2_DOC_LIGHT_PROD', 'MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PRODUCTION'),
-  -- Light: weaker units
   ('WW2_DOC_LIGHT_CS',   'MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH'),
 
-  -- Medium: small production bonus (just slightly better than nothing so it's worth slotting)
+  -- Medium: small balanced bonus
   ('WW2_DOC_MEDIUM_PROD','MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PRODUCTION'),
-  -- Medium: slight CS bonus
   ('WW2_DOC_MEDIUM_CS',  'MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH'),
 
-  -- Heavy: expensive production
+  -- Heavy: slower production, much stronger units
   ('WW2_DOC_HEAVY_PROD', 'MODIFIER_PLAYER_CITIES_ADJUST_UNIT_PRODUCTION'),
-  -- Heavy: much stronger units
   ('WW2_DOC_HEAVY_CS',   'MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH');
 
 --------------------------------------------------------------------
 -- 4. Modifier arguments
 --------------------------------------------------------------------
 INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-  -- Light: -30% production cost, -5 CS
-  ('WW2_DOC_LIGHT_PROD', 'Amount', '-30'),
+  -- Light: +30% unit Production (faster/cheaper), -5 CS
+  ('WW2_DOC_LIGHT_PROD', 'Amount', '30'),
   ('WW2_DOC_LIGHT_CS',   'Amount', '-5'),
 
-  -- Medium: +5% prod, +5 CS (small balanced bonus for committing to a doctrine)
+  -- Medium: +5% unit Production, +5 CS
   ('WW2_DOC_MEDIUM_PROD','Amount', '5'),
   ('WW2_DOC_MEDIUM_CS',  'Amount', '5'),
 
-  -- Heavy: +50% production cost, +15 CS
-  ('WW2_DOC_HEAVY_PROD', 'Amount', '50'),
+  -- Heavy: -30% unit Production (slower/expensive), +15 CS
+  ('WW2_DOC_HEAVY_PROD', 'Amount', '-30'),
   ('WW2_DOC_HEAVY_CS',   'Amount', '15');
 
 --------------------------------------------------------------------

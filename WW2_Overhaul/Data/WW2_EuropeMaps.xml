@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Do not invent .Civ6Map paths — those crash back to menu. -->
+<!-- Real Europe maps are copied via WW2_EuropeMaps.sql into StandardMaps domain. -->
+<GameInfo>
+</GameInfo>

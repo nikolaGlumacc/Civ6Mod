@@ -1,19 +1,15 @@
--- WW2 Overhaul: Industrial / early-Modern start grants
--- Designed for RULESET_WW2 with GAME_START_ERA = ERA_INDUSTRIAL
--- Grants remaining late Industrial / early Modern techs quietly and
--- tries to move a capital off pure ice/snow (Antarctica-style starts).
+-- 1930 interwar start: gold flood so army never bankrupts you
+if GameConfiguration.GetValue("RULESET") ~= "RULESET_WW2" then return end
 
 local ALREADY_RAN = false
+local STARTER_ARMY_PROPERTY = "WW2_STARTER_ARMY_GRANTED"
 
--- Only the techs the Industrial era start does NOT already imply.
--- (Starting in Industrial already unlocks a large early tree; we fill WW2 gaps.)
 local TECHS_EXTRA = {
   "TECH_STEAM_POWER", "TECH_SANITATION", "TECH_ECONOMICS", "TECH_RIFLING",
   "TECH_MILITARY_SCIENCE", "TECH_BALLISTICS", "TECH_STEEL", "TECH_REFINING",
   "TECH_ELECTRICITY", "TECH_RADIO", "TECH_REPLACEABLE_PARTS", "TECH_FLIGHT",
   "TECH_CHEMISTRY", "TECH_COMBUSTION",
   "TECH_ADVANCED_BALLISTICS", "TECH_COMBINED_ARMS", "TECH_SYNTHETIC_MATERIALS",
-  -- Nuclear intentionally omitted
 }
 
 local CIVICS_EXTRA = {
@@ -23,6 +19,47 @@ local CIVICS_EXTRA = {
   "CIVIC_MASS_MEDIA", "CIVIC_IDEOLOGY", "CIVIC_SUFFRAGE",
   "CIVIC_TOTALITARIANISM", "CIVIC_CLASS_STRUGGLE", "CIVIC_CAPITALISM",
 }
+
+local STARTING_RESEARCH_NOTIFICATION_TYPES = {}
+if NotificationTypes then
+  if NotificationTypes.TECH_DISCOVERED then STARTING_RESEARCH_NOTIFICATION_TYPES[NotificationTypes.TECH_DISCOVERED] = true end
+  if NotificationTypes.CIVIC_DISCOVERED then STARTING_RESEARCH_NOTIFICATION_TYPES[NotificationTypes.CIVIC_DISCOVERED] = true end
+  if NotificationTypes.TECH_BOOST then STARTING_RESEARCH_NOTIFICATION_TYPES[NotificationTypes.TECH_BOOST] = true end
+  if NotificationTypes.CIVIC_BOOST then STARTING_RESEARCH_NOTIFICATION_TYPES[NotificationTypes.CIVIC_BOOST] = true end
+end
+local warnedMissingNotificationApi = false
+
+-- Leaner army = less maintenance; still WW2 flavor
+local STARTER_ARMY = {
+  { unit = "UNIT_TANK", count = 2 },
+  { unit = "UNIT_INFANTRY", count = 3 },
+  { unit = "UNIT_ARTILLERY", count = 2 },
+  { unit = "UNIT_BUILDER", count = 1 },
+  { unit = "UNIT_SETTLER", count = 1 },
+}
+
+local function IsSerbianPlayer(player)
+  local civilizationType = nil
+  local config = PlayerConfigurations[player:GetID()]
+  if config then civilizationType = config:GetCivilizationTypeName() end
+
+  return civilizationType == "CIVILIZATION_SERBIA"
+    or civilizationType == "CIVILIZATION_STR_SERBIA"
+    or civilizationType == "CIVILIZATION_WW2_YUGOSLAVIA"
+end
+
+local function GetStarterArmy(player)
+  local isSerbian = IsSerbianPlayer(player)
+  local infantryType = isSerbian and GameInfo.Units["UNIT_PARTIZANI"] and "UNIT_PARTIZANI" or "UNIT_INFANTRY"
+  local army = {}
+  for _, entry in ipairs(STARTER_ARMY) do
+    table.insert(army, {
+      unit = entry.unit == "UNIT_INFANTRY" and infantryType or entry.unit,
+      count = entry.count,
+    })
+  end
+  return army
+end
 
 local function GrantTech(player, techType)
   local tech = GameInfo.Technologies[techType]
@@ -42,157 +79,216 @@ local function GrantCivic(player, civicType)
   end
 end
 
--- Clear unlock spam after mass grants (best-effort; API varies by version)
-local function ClearUnlockSpam()
-  if NotificationManager == nil then return end
-  pcall(function()
-    if NotificationManager.DismissAllNotifications then
-      NotificationManager.DismissAllNotifications()
+local function DismissStartingResearchNotifications(playerID)
+  if not NotificationManager or not NotificationManager.GetList
+    or not NotificationManager.Find or not NotificationManager.Dismiss then
+    if not warnedMissingNotificationApi then
+      print("[WW2] Notification API unavailable; starting research notifications cannot be dismissed.")
+      warnedMissingNotificationApi = true
     end
-  end)
-  -- Dismiss common tech/civic notification types if available
-  pcall(function()
-    local iLocal = Game.GetLocalPlayer()
-    if iLocal == nil or iLocal < 0 then return end
-    if NotificationManager.GetList then
-      local list = NotificationManager.GetList(iLocal)
-      if list then
-        for _, id in ipairs(list) do
-          NotificationManager.Dismiss(iLocal, id)
-        end
-      end
+    return
+  end
+
+  local notificationIDs = NotificationManager.GetList(playerID)
+  if not notificationIDs then
+    print(string.format("[WW2] Could not read notifications for P%d.", playerID))
+    return
+  end
+
+  for _, notificationID in ipairs(notificationIDs) do
+    local notification = NotificationManager.Find(playerID, notificationID)
+    if notification and STARTING_RESEARCH_NOTIFICATION_TYPES[notification:GetType()] then
+      NotificationManager.Dismiss(playerID, notificationID)
     end
-  end)
+  end
 end
 
-local function PlotIsBadStart(plot)
-  if plot == nil then return true end
-  if plot:IsWater() or plot:IsImpassable() then return true end
-  local t = plot:GetTerrainType()
-  local terrain = GameInfo.Terrains[t]
-  if terrain == nil then return false end
-  local n = terrain.TerrainType
-  if n == "TERRAIN_SNOW" or n == "TERRAIN_SNOW_HILLS"
-      or n == "TERRAIN_TUNDRA" or n == "TERRAIN_TUNDRA_HILLS" then
-    return true
-  end
-  -- Ice feature
-  local f = plot:GetFeatureType()
-  if f ~= -1 then
-    local feat = GameInfo.Features[f]
-    if feat and feat.FeatureType == "FEATURE_ICE" then
-      return true
+local function ForceGold(player)
+  if not player then return end
+  pcall(function()
+    local tre = player:GetTreasury()
+    if tre then
+      local bal = tre:GetGoldBalance() or 0
+      if bal < 2500 then tre:ChangeGoldBalance(2500 - bal) end
     end
+  end)
+  pcall(function() player:AttachModifierByID("WW2_START_GOLD_PER_TURN") end)
+  pcall(function() player:AttachModifierByID("WW2_CITY_GOLD") end)
+  pcall(function() player:AttachModifierByID("WW2_INDUSTRIAL_REVOLUTION") end)
+  pcall(function() player:AttachModifierByID("WW2_UNIT_MAINTENANCE_DISCOUNT") end)
+end
+
+local function CountUnitType(player, unitType)
+  local n = 0
+  for _, u in player:GetUnits():Members() do
+    local info = GameInfo.Units[u:GetType()]
+    if info and info.UnitType == unitType then n = n + 1 end
   end
+  return n
+end
+
+local function GetAnchorPlot(player)
+  local cities = player:GetCities()
+  if cities then
+    local capital = cities:GetCapitalCity()
+    if capital then return Map.GetPlot(capital:GetX(), capital:GetY()) end
+    for _, city in cities:Members() do return Map.GetPlot(city:GetX(), city:GetY()) end
+  end
+  for _, unit in player:GetUnits():Members() do return Map.GetPlot(unit:GetX(), unit:GetY()) end
+  return nil
+end
+
+local function FindNearbyLandPlot(cx, cy, radius)
+  for r = 0, (radius or 4) do
+    for dx = -r, r do for dy = -r, r do
+      if math.abs(dx) == r or math.abs(dy) == r or r == 0 then
+        local p = Map.GetPlot(cx + dx, cy + dy)
+        if p and not p:IsWater() and not p:IsImpassable() then
+          local units = Map.GetUnitsAt(p)
+          local occupied = units and units.GetCount and units:GetCount() > 0
+          if not occupied then return p end
+        end
+      end
+    end end
+  end
+  return Map.GetPlot(cx, cy)
+end
+
+local function FindNearbyWaterPlot(cx, cy, radius)
+  for r = 1, (radius or 5) do
+    for dx = -r, r do for dy = -r, r do
+      if math.abs(dx) == r or math.abs(dy) == r then
+        local p = Map.GetPlot(cx + dx, cy + dy)
+        if p and p:IsWater() and not p:IsLake() then
+          local units = Map.GetUnitsAt(p)
+          local occupied = units and units.GetCount and units:GetCount() > 0
+          if not occupied then return p end
+        end
+      end
+    end end
+  end
+  return nil
+end
+
+local function IsNearCoast(cx, cy)
+  for dx = -2, 2 do for dy = -2, 2 do
+    local p = Map.GetPlot(cx + dx, cy + dy)
+    if p and p:IsWater() and not p:IsLake() then return true end
+  end end
   return false
 end
 
--- Find a passable non-polar land plot and move capital settler / city center units there.
--- This is a safety net when Continents still dumps someone on Antarctic fringe.
-local function TryRescueBadStart(player)
-  if player == nil or not player:IsAlive() then return end
-  local playerID = player:GetID()
-  local capital = player:GetCities():GetCapitalCity()
-  local startPlot = nil
-  if capital then
-    startPlot = Map.GetPlot(capital:GetX(), capital:GetY())
-  else
-    -- Find first unit
-    local units = player:GetUnits()
-    if units then
-      for i = 0, units:GetCount() - 1 do
-        local u = units:FindID(i)
-        if u == nil then
-          -- iterate differently
+local function SpawnUnit(playerID, unitType, x, y)
+  local unitInfo = GameInfo.Units[unitType]
+  if not unitInfo then return nil end
+  local unit = nil
+  pcall(function()
+    if UnitManager and UnitManager.InitUnit then unit = UnitManager.InitUnit(playerID, unitInfo.Index, x, y) end
+  end)
+  if unit then return unit end
+  pcall(function()
+    local p = Players[playerID]
+    if p and p:GetUnits() and p:GetUnits().Create then unit = p:GetUnits():Create(unitInfo.Index, x, y) end
+  end)
+  return unit
+end
+
+local function KillJunk(player)
+  local isSerbian = IsSerbianPlayer(player)
+  pcall(function()
+    for _, u in player:GetUnits():Members() do
+      local info = GameInfo.Units[u:GetType()]
+      if info then
+        local t = info.UnitType
+        if t == "UNIT_SCOUT" or t == "UNIT_SKIRMISHER" or t == "UNIT_WARRIOR" or t == "UNIT_SLINGER" or t == "UNIT_RANGER" or t == "UNIT_CROSSBOWMAN" or (isSerbian and t == "UNIT_INFANTRY") then
+          if UnitManager and UnitManager.Kill then UnitManager.Kill(u) else u:Kill() end
         end
       end
     end
-    for i, unit in player:GetUnits():Members() do
-      startPlot = Map.GetPlot(unit:GetX(), unit:GetY())
+  end)
+end
+
+local function GiveStarterArmy(player)
+  if not player or not player:IsAlive() or not player:IsMajor() then return end
+  if player:GetProperty(STARTER_ARMY_PROPERTY) == 1 then return end
+  local playerID = player:GetID()
+  local anchor = GetAnchorPlot(player)
+  if not anchor then return end
+  local cx, cy = anchor:GetX(), anchor:GetY()
+  KillJunk(player)
+  for _, entry in ipairs(GetStarterArmy(player)) do
+    local have = CountUnitType(player, entry.unit)
+    for i = 1, entry.count - have do
+      local plot = FindNearbyLandPlot(cx, cy, 5)
+      if plot then SpawnUnit(playerID, entry.unit, plot:GetX(), plot:GetY()) end
+    end
+  end
+  if IsNearCoast(cx, cy) and CountUnitType(player, "UNIT_BATTLESHIP") == 0 then
+    local water = FindNearbyWaterPlot(cx, cy, 6)
+    if water then
+      local navy = GameInfo.Units["UNIT_BATTLESHIP"] and "UNIT_BATTLESHIP" or "UNIT_IRONCLAD"
+      SpawnUnit(playerID, navy, water:GetX(), water:GetY())
+    end
+  end
+
+  local complete = true
+  for _, entry in ipairs(GetStarterArmy(player)) do
+    if CountUnitType(player, entry.unit) < entry.count then
+      complete = false
       break
     end
   end
-  if startPlot == nil or not PlotIsBadStart(startPlot) then
-    return
-  end
-
-  print("[WW2] Bad polar start detected for player " .. tostring(playerID) .. " — searching for better land...")
-  local best = nil
-  local bestScore = -99999
-  local w, h = Map.GetGridSize()
-  -- Prefer mid-latitudes (rough "Europe belt" on many Continents rolls)
-  for y = 0, h - 1 do
-    for x = 0, w - 1 do
-      local p = Map.GetPlot(x, y)
-      if p and not PlotIsBadStart(p) and not p:IsCity() then
-        local score = 0
-        -- Prefer grass/plains
-        local terrain = GameInfo.Terrains[p:GetTerrainType()]
-        if terrain then
-          local tn = terrain.TerrainType
-          if tn == "TERRAIN_GRASS" or tn == "TERRAIN_GRASS_HILLS" then score = score + 30 end
-          if tn == "TERRAIN_PLAINS" or tn == "TERRAIN_PLAINS_HILLS" then score = score + 25 end
-          if string.find(tn, "HILLS") then score = score + 5 end
-        end
-        -- Mild preference for northern hemisphere mid-map (often more "Europe-like" land clusters)
-        local latBias = 1.0 - math.abs((y / math.max(h - 1, 1)) - 0.35)
-        score = score + latBias * 20
-        -- Avoid occupied starts
-        local unitsHere = Map.GetUnitsAt(p)
-        if unitsHere and unitsHere.GetCount and unitsHere:GetCount() > 0 then
-          score = score - 50
-        end
-        if score > bestScore then
-          bestScore = score
-          best = p
-        end
-      end
-    end
-  end
-
-  if best == nil then
-    print("[WW2] No better start plot found.")
-    return
-  end
-
-  -- Move all player units to the rescue plot / adjacent
-  for _, unit in player:GetUnits():Members() do
-    unit:SetXY(best:GetX(), best:GetY())
-  end
-  print("[WW2] Relocated player " .. tostring(playerID) .. " to " .. best:GetX() .. "," .. best:GetY())
+  if complete then player:SetProperty(STARTER_ARMY_PROPERTY, 1) end
 end
 
 local function OnStart()
   if ALREADY_RAN then return end
   ALREADY_RAN = true
-
-  print("[WW2] Applying Industrial+ grants and start rescue...")
   for i = 0, 63 do
     local p = Players[i]
     if p and p:IsMajor() and p:IsAlive() then
       for _, t in ipairs(TECHS_EXTRA) do GrantTech(p, t) end
       for _, c in ipairs(CIVICS_EXTRA) do GrantCivic(p, c) end
-      TryRescueBadStart(p)
+      DismissStartingResearchNotifications(p:GetID())
+      ForceGold(p)
+      GiveStarterArmy(p)
     end
   end
-
-  -- Defer notification clear so UI has finished stacking unlock toasts
-  if Events.GameCoreEventPublishComplete then
-    local fires = 0
-    local function clearOnce()
-      fires = fires + 1
-      if fires >= 3 then
-        ClearUnlockSpam()
-        Events.GameCoreEventPublishComplete.Remove(clearOnce)
-      end
-    end
-    Events.GameCoreEventPublishComplete.Add(clearOnce)
-  else
-    ClearUnlockSpam()
-  end
-
-  print("[WW2] Start logic complete (Industrial base + WW2 extras; nuclear still locked).")
+  print("[WW2] 1930 start: gold + techs")
 end
 
 Events.LoadScreenClose.Add(OnStart)
-print("[WW2] Start logic v1.5 loaded (Industrial ruleset + quiet grants + polar rescue)")
+
+local function OnPlayerTurn(playerID, isFirst)
+  local p = Players[playerID]
+  if not p or not p:IsMajor() or not p:IsAlive() then return end
+  if isFirst then DismissStartingResearchNotifications(playerID) end
+  if p:GetProperty(STARTER_ARMY_PROPERTY) ~= 1 then GiveStarterArmy(p) end
+  if not isFirst then return end
+  pcall(function()
+    local tre = p:GetTreasury()
+    if tre then
+      tre:ChangeGoldBalance(120)
+      local bal = tre:GetGoldBalance() or 0
+      if bal < 200 then tre:ChangeGoldBalance(500 - bal) end
+    end
+  end)
+end
+Events.PlayerTurnActivated.Add(OnPlayerTurn)
+
+if Events.GameCoreEventPublishComplete then
+  local n = 0
+  local function later()
+    n = n + 1
+    if n == 10 then
+      for i = 0, 63 do
+        local p = Players[i]
+        if p and p:IsMajor() and p:IsAlive() then ForceGold(p); GiveStarterArmy(p) end
+      end
+      Events.GameCoreEventPublishComplete.Remove(later)
+    end
+  end
+  Events.GameCoreEventPublishComplete.Add(later)
+end
+
+print("[WW2] Start — 2500 gold, +120/turn bailout, 50% unit maint discount")

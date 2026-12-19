@@ -1,12 +1,5 @@
 -- Europe setup notes (data side)
 -- Use the base game Europe map or any True Start Europe / YnAMP Europe map.
--- Recommended playable civs for a WW2-style game:
---   CIVILIZATION_GERMANY
---   CIVILIZATION_ENGLAND
---   CIVILIZATION_FRANCE
---   CIVILIZATION_SPAIN
---   CIVILIZATION_RUSSIA
---   CIVILIZATION_POLAND   (if available)
---   CIVILIZATION_HUNGARY  (if available)
---   CIVILIZATION_WW2_YUGOSLAVIA  (our sample) or Serbia from Serbia Civ Pack
---   Italy / Rome as Italy stand-in if desired
+-- The Europe-map roster includes installed European and near-Mediterranean civs,
+-- including Ottoman Turkey, the Balkans, Scandinavia, and the eastern Mediterranean.
+-- Cities for nations without a playable civ are placed under a neighboring civ.

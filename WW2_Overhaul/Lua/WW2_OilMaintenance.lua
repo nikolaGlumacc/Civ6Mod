@@ -1,5 +1,7 @@
 -- Oil maintenance: 0 Oil → modern tanks/ships/planes nearly immobilized (no extra prod cost)
 
+if GameConfiguration.GetValue("RULESET") ~= "RULESET_WW2" then return end
+
 local OIL = "RESOURCE_OIL"
 
 local NEEDS_OIL = {

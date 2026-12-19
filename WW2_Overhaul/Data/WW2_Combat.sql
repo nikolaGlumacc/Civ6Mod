@@ -1,12 +1,8 @@
--- Stronger wars: more damage to cities, stronger navy & air, adjusted healing
+-- Stronger wars: more damage to districts, stronger navy & air, adjusted healing
 -- Unit production costs are NOT increased.
 
--- City attack bonuses (units hit cities harder)
-UPDATE GlobalParameters SET Value = 20 WHERE Name = 'COMBAT_CITY_ATTACK_BONUS';
-UPDATE GlobalParameters SET Value = 15 WHERE Name = 'COMBAT_CITY_RANGED_ATTACK_BONUS';
-
--- Districts take more damage
-UPDATE GlobalParameters SET Value = 50 WHERE Name = 'DISTRICT_DAMAGE_PERCENT';
+-- Districts take more damage when wounded
+UPDATE GlobalParameters SET Value = 25 WHERE Name = 'COMBAT_WOUNDED_DISTRICT_DAMAGE_MULTIPLIER';
 
 -- Navy stronger
 UPDATE Units SET Combat = Combat + 5 WHERE Domain = 'DOMAIN_SEA' AND Combat > 0;
@@ -18,6 +14,7 @@ UPDATE Units SET Combat = Combat + 5 WHERE Domain = 'DOMAIN_AIR' AND Combat > 0;
 UPDATE Units SET RangedCombat = RangedCombat + 8 WHERE Domain = 'DOMAIN_AIR' AND RangedCombat > 0;
 UPDATE Units SET Bombard = Bombard + 8 WHERE Domain = 'DOMAIN_AIR' AND Bombard > 0;
 
--- Healing: slower outside friendly territory (front lines matter)
-UPDATE GlobalParameters SET Value = 5 WHERE Name = 'HEAL_RATE_OUTSIDE_FRIENDLY';
-UPDATE GlobalParameters SET Value = 15 WHERE Name = 'HEAL_RATE_FRIENDLY';
+-- Healing: slower in enemy territory (front lines and supply matter)
+UPDATE GlobalParameters SET Value = 5 WHERE Name = 'COMBAT_HEAL_LAND_ENEMY';
+UPDATE GlobalParameters SET Value = 10 WHERE Name = 'COMBAT_HEAL_LAND_NEUTRAL';
+UPDATE GlobalParameters SET Value = 15 WHERE Name = 'COMBAT_HEAL_LAND_FRIENDLY';

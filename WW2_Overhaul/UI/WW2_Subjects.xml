@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Hidden="1">
+  <GridButton ID="OpenButton" Anchor="L,T" Offset="12,112" Size="170,32"
+              String="LOC_WW2_SUBJECTS_OPEN" Style="MainButton"/>
+
+  <Grid ID="Panel" Anchor="C,C" Size="560,350" Texture="Parchment_Pattern"
+        StretchMode="Tile" Hidden="1" ConsumeMouse="1">
+    <Grid ID="Frame" Anchor="C,C" Offset="0,0" Size="parent-12,parent-12"
+          Texture="CompletedPopup_Frame" SliceCorner="112,120" SliceSize="2,1">
+      <Button ID="CloseButton" Texture="Controls_CloseLarge" Size="38,38"
+              Anchor="R,T" Offset="8,8"/>
+      <Label ID="TitleLabel" Anchor="C,T" Offset="0,18" Size="parent-80,34"
+             Align="Center" Style="FontFlair20" String="LOC_WW2_SUBJECTS_TITLE"/>
+      <Label ID="DescriptionLabel" Anchor="C,T" Offset="0,62" Size="parent-60,48"
+             Align="Center" WrapWidth="460" Style="FontNormal14"
+             String="LOC_WW2_SUBJECTS_DESCRIPTION"/>
+
+      <PullDown ID="TargetPulldown" Anchor="C,T" Offset="0,124" Size="360,30"
+                ScrollThreshold="450" SpaceForScroll="0">
+        <ButtonData>
+          <GridButton ID="TargetButton" Size="360,30" Style="MainButton"
+                      String="LOC_WW2_SUBJECTS_CHOOSE"/>
+        </ButtonData>
+        <GridData Offset="0,30" Texture="Controls_DropdownPanel" InnerPadding="3,6"
+                  SliceCorner="10,10" SliceTextureSize="22,22"/>
+        <ScrollPanelData Anchor="C,C" Vertical="1" Size="parent,parent" AutoScrollBar="1">
+          <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="O,I"/>
+        </ScrollPanelData>
+        <StackData StackGrowth="Bottom" Anchor="C,T"/>
+        <InstanceData Name="TargetEntry">
+          <GridButton ID="Button" Anchor="L,T" Size="340,28" Style="ButtonControl"/>
+        </InstanceData>
+      </PullDown>
+
+      <GridButton ID="JoinButton" Anchor="C,T" Offset="-105,176" Size="190,38"
+                  String="LOC_WW2_SUBJECTS_JOIN" Style="MainButton"/>
+      <GridButton ID="InviteButton" Anchor="C,T" Offset="105,176" Size="190,38"
+                  String="LOC_WW2_SUBJECTS_INVITE" Style="MainButton"/>
+      <GridButton ID="LeaveButton" Anchor="C,T" Offset="0,221" Size="190,38"
+                  String="LOC_WW2_SUBJECTS_LEAVE" Style="MainButton"/>
+      <Label ID="StatusLabel" Anchor="C,B" Offset="0,35" Size="parent-60,52"
+             Align="Center" WrapWidth="460" Style="FontNormal14" String=""/>
+    </Grid>
+  </Grid>
+</Context>

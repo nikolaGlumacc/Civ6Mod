@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
-  <!-- KIND_AGENDA is missing on some installs; ensure it exists before Types rows -->
+  <!-- Ensure KIND_AGENDA exists without failing if base game already defines it -->
   <Kinds>
-    <Row Kind="KIND_AGENDA"/>
+    <InsertOrIgnore Kind="KIND_AGENDA"/>
   </Kinds>
 
   <Types>

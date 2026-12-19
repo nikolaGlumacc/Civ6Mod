@@ -2,13 +2,13 @@
 <GameData>
   <LocalizedText>
     <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_NAME" Language="en_US"><Text>Yugoslavia</Text></Replace>
-    <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION" Language="en_US"><Text>South Slavic kingdom. Priority nation. Can Join Germany or USSR (keep land, no independent army).</Text></Replace>
+    <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION" Language="en_US"><Text>South Slavic kingdom. Priority nation. Can join Germany or USSR while keeping its land, but cannot raise an independent army.</Text></Replace>
     <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_ADJECTIVE" Language="en_US"><Text>Yugoslav</Text></Replace>
     <Replace Tag="LOC_LEADER_WW2_TITO_NAME" Language="en_US"><Text>Josip Broz Tito</Text></Replace>
     <Replace Tag="LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_NAME" Language="en_US"><Text>Brotherhood and Unity</Text></Replace>
     <Replace Tag="LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION" Language="en_US"><Text>+15% Production toward military units while independent.</Text></Replace>
     <Replace Tag="LOC_TRAIT_LEADER_WW2_TITO_NAME" Language="en_US"><Text>Partisan Leader</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_WW2_TITO_DESCRIPTION" Language="en_US"><Text>Placeholder.</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_WW2_TITO_DESCRIPTION" Language="en_US"><Text>WW2-era leader of Yugoslavia.</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_BELGRADE" Language="en_US"><Text>Belgrade</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_ZAGREB" Language="en_US"><Text>Zagreb</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_SARAJEVO" Language="en_US"><Text>Sarajevo</Text></Replace>
@@ -21,65 +21,122 @@
     <Replace Tag="LOC_CITY_NAME_PODGORICA" Language="en_US"><Text>Podgorica</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_PRISTINA" Language="en_US"><Text>Pristina</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_BANJA_LUKA" Language="en_US"><Text>Banja Luka</Text></Replace>
-
     <Replace Tag="LOC_POLICY_WW2_WAR_ECONOMY_NAME" Language="en_US"><Text>War Economy</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_WAR_ECONOMY_DESCRIPTION" Language="en_US"><Text>+20% unit Production, +15% building Production.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_TOTAL_MOBILIZATION_NAME" Language="en_US"><Text>Total Mobilization</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_TOTAL_MOBILIZATION_DESCRIPTION" Language="en_US"><Text>+25% unit Production.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_SCIENTIFIC_EFFORT_NAME" Language="en_US"><Text>Scientific Effort</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_SCIENTIFIC_EFFORT_DESCRIPTION" Language="en_US"><Text>+15% Science (still slow overall).</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_SCIENTIFIC_EFFORT_DESCRIPTION" Language="en_US"><Text>+15% Science.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_OFFENSIVE_SPIRIT_NAME" Language="en_US"><Text>Offensive Spirit</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_OFFENSIVE_SPIRIT_DESCRIPTION" Language="en_US"><Text>+5 CS when attacking.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_OFFENSIVE_SPIRIT_DESCRIPTION" Language="en_US"><Text>+5 Combat Strength when attacking.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_DEFENSIVE_LINES_NAME" Language="en_US"><Text>Defensive Lines</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_DEFENSIVE_LINES_DESCRIPTION" Language="en_US"><Text>+5 CS when defending.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DEFENSIVE_LINES_DESCRIPTION" Language="en_US"><Text>+5 Combat Strength when defending.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_NATIONAL_STUBBORNNESS_NAME" Language="en_US"><Text>National Stubbornness</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_NATIONAL_STUBBORNNESS_DESCRIPTION" Language="en_US"><Text>Base +4 CS, +3 heal. Lose cities → +25% Production and +8 CS for 25 turns (5-turn cooldown).</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_NATIONAL_STUBBORNNESS_DESCRIPTION" Language="en_US"><Text>Base +4 Combat Strength and +3 healing. Losing cities grants +25% Production and +8 Combat Strength for 25 turns, with a 5-turn cooldown.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_BLITZ_DOCTRINE_NAME" Language="en_US"><Text>Blitz Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_BLITZ_DOCTRINE_DESCRIPTION" Language="en_US"><Text>+2 Movement, +5 CS attacking.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_BLITZ_DOCTRINE_DESCRIPTION" Language="en_US"><Text>+2 Movement and +5 Combat Strength when attacking.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ATTRITION_WAR_NAME" Language="en_US"><Text>War of Attrition</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ATTRITION_WAR_DESCRIPTION" Language="en_US"><Text>+7 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_JOIN_GERMANY_NAME" Language="en_US"><Text>Join Germany</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_JOIN_GERMANY_DESCRIPTION" Language="en_US"><Text>You keep your territory and can build on it, but you cannot raise an independent army (-100% unit Production). You are under German military authority.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_JOIN_GERMANY_DESCRIPTION" Language="en_US"><Text>You keep your territory and can build on it, but cannot raise an independent army. You are under German military authority.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_JOIN_USSR_NAME" Language="en_US"><Text>Join USSR</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_JOIN_USSR_DESCRIPTION" Language="en_US"><Text>You keep your territory and can build on it, but you cannot raise an independent army (-100% unit Production). You are under Soviet military authority.</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_NAME" Language="en_US"><Text>Axis Alignment</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_DESCRIPTION" Language="en_US"><Text>Cooperate with the Axis without giving up your army. +6 CS, +15% unit Production.</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_COMINTERN_NAME" Language="en_US"><Text>Comintern</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_COMINTERN_DESCRIPTION" Language="en_US"><Text>Cooperate with the Soviet sphere without giving up your army. +10% Science, +15% unit Production, +5 CS.</Text></Replace>
-
+    <Replace Tag="LOC_POLICY_WW2_JOIN_USSR_DESCRIPTION" Language="en_US"><Text>You keep your territory and can build on it, but cannot raise an independent army. You are under Soviet military authority.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_DOCTRINE_NAME" Language="en_US"><Text>Army Doctrine</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_DOCTRINE_DESC" Language="en_US"><Text>Global army doctrine for all combat units.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_LIGHT_NAME" Language="en_US"><Text>Light Army</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_LIGHT_DESC" Language="en_US"><Text>+3 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_MEDIUM_NAME" Language="en_US"><Text>Medium Army</Text></Replace>
-    <Replace Tag="LOC_WW2_ARMY_MEDIUM_DESC" Language="en_US"><Text>+7 Combat Strength (default).</Text></Replace>
+    <Replace Tag="LOC_WW2_ARMY_MEDIUM_DESC" Language="en_US"><Text>+7 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_HEAVY_NAME" Language="en_US"><Text>Heavy Army</Text></Replace>
     <Replace Tag="LOC_WW2_ARMY_HEAVY_DESC" Language="en_US"><Text>+14 Combat Strength.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_LIGHT_NAME" Language="en_US"><Text>Light Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_ARMY_LIGHT_DESCRIPTION" Language="en_US"><Text>+3 CS.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_ARMY_LIGHT_DESCRIPTION" Language="en_US"><Text>+3 Combat Strength and +1 Movement for all units.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_MEDIUM_NAME" Language="en_US"><Text>Medium Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_ARMY_MEDIUM_DESCRIPTION" Language="en_US"><Text>+7 CS.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_ARMY_MEDIUM_DESCRIPTION" Language="en_US"><Text>+7 Combat Strength for all units.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_HEAVY_NAME" Language="en_US"><Text>Heavy Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_ARMY_HEAVY_DESCRIPTION" Language="en_US"><Text>+14 CS.</Text></Replace>
-
-    <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_NAME" Language="en_US"><Text>Supply Station</Text></Replace>
-    <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_DESCRIPTION" Language="en_US"><Text>Builder improvement. +1 Production, +1 Gold.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_ARMY_HEAVY_DESCRIPTION" Language="en_US"><Text>+14 Combat Strength and -1 Movement for all units.</Text></Replace>
     <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_NAME" Language="en_US"><Text>Supply Depot</Text></Replace>
-    <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_DESCRIPTION" Language="en_US"><Text>City building (regional). +8 heal, +3 CS, +3 Production.</Text></Replace>
-
-    <Replace Tag="LOC_RULESET_WW2_NAME" Language="en_US"><Text>WW2 Overhaul</Text></Replace>
-    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Language="en_US"><Text>HOI4-style WW2: Europe + North Africa map, Industrial start, Domination only, hard science, oil, supply, army doctrine, stubbornness, join/absorb diplomacy. Works with Serbia Civilization Pack.</Text></Replace>
-    <Replace Tag="LOC_WW2_START_ERA_LOCKED_DESC" Language="en_US"><Text>WW2 Overhaul locks the start to the Industrial Era.</Text></Replace>
-
-    <Replace Tag="LOC_MAP_WW2_EUROPE_NAME" Language="en_US"><Text>WW2 Europe</Text></Replace>
-    <Replace Tag="LOC_MAP_WW2_EUROPE_DESCRIPTION" Language="en_US"><Text>Europe theatre plus North Africa coast. Africa is resource-rich (oil, metals, luxuries) but flat and weak for industry/military. No Anatolia. Historical starts for major powers and Serbia.</Text></Replace>
-
-    <!-- Army Doctrine policy cards (Military slot — swap to change ALL unit production & CS) -->
-    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_NAME" Language="en_US"><Text>Light Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_DESCRIPTION" Language="en_US"><Text>-30% unit Production cost, -5 Combat Strength for all units. Build armies fast and cheap — sacrifice firepower for speed.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_DESCRIPTION" Language="en_US"><Text>City Center military logistics building. +10 healing, +4 Combat Strength, and +3 [ICON_Production] Production.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_WW2_OIL_DEPOT_NAME" Language="en_US"><Text>Oil Depot</Text></Replace>
+    <Replace Tag="LOC_BUILDING_WW2_OIL_DEPOT_DESCRIPTION" Language="en_US"><Text>City Center fuel storage building. +1 Movement for units, +2 [ICON_Production] Production, and +2 [ICON_Gold] Gold.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_NAME" Language="en_US"><Text>Mass Mobilization Doctrine</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_DESCRIPTION" Language="en_US"><Text>+30% unit [ICON_Production] Production and -5 Combat Strength. Build armies fast and cheap at the cost of firepower.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_NAME" Language="en_US"><Text>Standard Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_DESCRIPTION" Language="en_US"><Text>+5% unit Production, +5 Combat Strength. Balanced doctrine for general warfare.</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_NAME" Language="en_US"><Text>Heavy Army Doctrine</Text></Replace>
-    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_DESCRIPTION" Language="en_US"><Text>+50% unit Production cost, +15 Combat Strength for all units. Every unit takes longer to build but is devastatingly powerful on the battlefield.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_DESCRIPTION" Language="en_US"><Text>+5% unit [ICON_Production] Production and +5 Combat Strength. A balanced doctrine for general warfare.</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_NAME" Language="en_US"><Text>Elite Force Doctrine</Text></Replace>
+    <Replace Tag="LOC_POLICY_WW2_DOCTRINE_HEAVY_DESCRIPTION" Language="en_US"><Text>-30% unit [ICON_Production] Production and +15 Combat Strength. Units take longer to build but hit much harder.</Text></Replace>
   </LocalizedText>
+  <BaseGameText>
+    <Replace Tag="LOC_RULESET_WW2_NAME" Text="WW2 Overhaul"/>
+    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Text="WWII Europe scenario with a limited historical roster, dynamic factions, production focuses, and supply lines."/>
+    <Replace Tag="LOC_WW2_START_ERA_LOCKED_DESC" Text="Industrial start."/>
+
+    <Replace Tag="LOC_MAP_WW2_EUROPE_NAME" Text="WWII Europe"/>
+    <Replace Tag="LOC_MAP_WW2_EUROPE_DESCRIPTION" Text="An expanded European and Mediterranean WWII roster starts with pre-founded, populated cities. Countries without a playable civilization are represented by their neighbors' cities."/>
+    <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_NAME" Text="Supply Station"/>
+    <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_DESCRIPTION" Text="Build on owned land with a Builder. Extends local supply by five tiles, or seeds a road-connected supply route in Road Network mode."/>
+    <Replace Tag="LOC_WW2_SUPPLIED_FRONTLINE_NAME" Text="Supplied Frontline"/>
+    <Replace Tag="LOC_WW2_SUPPLIED_FRONTLINE_DESCRIPTION" Text="+3 Combat Strength while supplied and adjacent to enemy territory."/>
+    <Replace Tag="LOC_WW2_SUBJECTS_OPEN" Text="WW2 Subjects"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_TITLE" Text="Subject Relationships"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_DESCRIPTION" Text="Single-player only. Request to join another country or invite an ally as your subject. Subject cities remain theirs; master and subject join each other's wars at turn start. A local subject cannot declare war directly."/>
+    <Replace Tag="LOC_WW2_SUBJECTS_CHOOSE" Text="Choose a country"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_JOIN" Text="Request to Join"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_INVITE" Text="Invite as Subject"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_LEAVE" Text="Leave Subject Status"/>
+    <Replace Tag="LOC_WW2_SUBJECTS_SELECT_TARGET" Text="Choose a country first."/>
+
+    <Replace Tag="LOC_EUROPE_MAP_NAME" Text="Europe"/>
+    <Replace Tag="LOC_EUROPE_MAP_DESCRIPTION" Text="Europe."/>
+    <Replace Tag="LOC_PLAYEUROPEAGAIN_NAME" Text="Play Europe Again (YnAMP)"/>
+    <Replace Tag="LOC_PLAYEUROPEAGAIN_DESC" Text="Requires Yet (not) Another Maps Pack (YnAMP) mod installed."/>
+    <Replace Tag="LOC_LARGE_EUROPE_NAME" Text="Large Europe (YnAMP)"/>
+    <Replace Tag="LOC_LARGE_EUROPE_DESC" Text="Requires Yet (not) Another Maps Pack (YnAMP) mod installed."/>
+    <Replace Tag="LOC_TSL_EUROPE_NAME" Text="True Start Location Europe"/>
+    <Replace Tag="LOC_TSL_EUROPE_DESCRIPTION" Text="Europe with TSL. Serbia (Dušan) unlocked by WW2 Overhaul."/>
+
+    <Replace Tag="LOC_ERA_NAME_INDUSTRIAL" Text="Industrial Era"/>
+    <Replace Tag="LOC_ERA_NAME_MODERN" Text="Modern Era"/>
+
+    <Replace Tag="LOC_WW2_START_POSITION_NAME" Text="Start Position"/>
+    <Replace Tag="LOC_WW2_START_POSITION_DESC" Text="Override the pre-settled start region. AUTO selects the historical city cluster for your civilization."/>
+    <Replace Tag="LOC_WW2_TERRITORY_NAME" Text="Start Position"/>
+    <Replace Tag="LOC_WW2_TERRITORY_DESC" Text="Override spawn region."/>
+    <Replace Tag="LOC_WW2_TERR_AUTO" Text="Auto"/>
+    <Replace Tag="LOC_WW2_TERR_AUTO_DESC" Text="Use the historical pre-settled city cluster for your civilization."/>
+    <Replace Tag="LOC_WW2_TERR_GERMANY" Text="Germany"/>
+    <Replace Tag="LOC_WW2_TERR_GERMANY_DESC" Text="Berlin."/>
+    <Replace Tag="LOC_WW2_TERR_BRITAIN" Text="Britain"/>
+    <Replace Tag="LOC_WW2_TERR_BRITAIN_DESC" Text="London."/>
+    <Replace Tag="LOC_WW2_TERR_FRANCE" Text="France"/>
+    <Replace Tag="LOC_WW2_TERR_FRANCE_DESC" Text="Paris."/>
+    <Replace Tag="LOC_WW2_TERR_ITALY" Text="Italy"/>
+    <Replace Tag="LOC_WW2_TERR_ITALY_DESC" Text="Rome."/>
+    <Replace Tag="LOC_WW2_TERR_SPAIN" Text="Spain"/>
+    <Replace Tag="LOC_WW2_TERR_SPAIN_DESC" Text="Madrid."/>
+    <Replace Tag="LOC_WW2_TERR_RUSSIA" Text="Russia"/>
+    <Replace Tag="LOC_WW2_TERR_RUSSIA_DESC" Text="Moscow."/>
+    <Replace Tag="LOC_WW2_TERR_POLAND" Text="Poland"/>
+    <Replace Tag="LOC_WW2_TERR_POLAND_DESC" Text="Warsaw."/>
+    <Replace Tag="LOC_WW2_TERR_HUNGARY" Text="Hungary"/>
+    <Replace Tag="LOC_WW2_TERR_HUNGARY_DESC" Text="Budapest."/>
+    <Replace Tag="LOC_WW2_TERR_SERBIA" Text="Serbia"/>
+    <Replace Tag="LOC_WW2_TERR_SERBIA_DESC" Text="Belgrade."/>
+    <Replace Tag="LOC_WW2_TERR_GREECE" Text="Greece"/>
+    <Replace Tag="LOC_WW2_TERR_GREECE_DESC" Text="Athens."/>
+    <Replace Tag="LOC_WW2_TERR_NETHERLANDS" Text="Netherlands"/>
+    <Replace Tag="LOC_WW2_TERR_NETHERLANDS_DESC" Text="Amsterdam."/>
+    <Replace Tag="LOC_WW2_TERR_NORWAY" Text="Norway"/>
+    <Replace Tag="LOC_WW2_TERR_NORWAY_DESC" Text="Oslo."/>
+    <Replace Tag="LOC_WW2_TERR_SWEDEN" Text="Sweden"/>
+    <Replace Tag="LOC_WW2_TERR_SWEDEN_DESC" Text="Stockholm."/>
+    <Replace Tag="LOC_WW2_TERR_PORTUGAL" Text="Portugal"/>
+    <Replace Tag="LOC_WW2_TERR_PORTUGAL_DESC" Text="Lisbon."/>
+    <Replace Tag="LOC_WW2_TERR_EGYPT" Text="Egypt"/>
+    <Replace Tag="LOC_WW2_TERR_EGYPT_DESC" Text="Cairo."/>
+    <Replace Tag="LOC_WW2_TERR_TURKEY" Text="Turkey"/>
+    <Replace Tag="LOC_WW2_TERR_TURKEY_DESC" Text="Ankara, Istanbul, and the Anatolian region."/>
+    <Replace Tag="LOC_WW2_TERR_BYZANTIUM" Text="Byzantium"/>
+    <Replace Tag="LOC_WW2_TERR_BYZANTIUM_DESC" Text="Constantinople and the eastern Mediterranean."/>
+  </BaseGameText>
 </GameData>

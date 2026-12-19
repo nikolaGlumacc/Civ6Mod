@@ -7,7 +7,7 @@
     <Replace Tag="LOC_CIVILIZATION_SERBIA_ADJECTIVE" Language="en_US"><Text>Serbian</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_CIVILIZATION_SERBIA_NAME" Language="en_US"><Text>Raskrsce Svetova</Text></Replace>
-    <Replace Tag="LOC_TRAIT_CIVILIZATION_SERBIA_DESCRIPTION" Language="en_US"><Text>International and domestic Trade Routes yield +2 [ICON_Gold] Gold and +1 [ICON_Culture] Culture. Mines yield +1 [ICON_Production] Production and +1 [ICON_Faith] Faith. Ancient, Medieval, and Renaissance Walls each provide +1 [ICON_Culture] Culture.</Text></Replace>
+    <Replace Tag="LOC_TRAIT_CIVILIZATION_SERBIA_DESCRIPTION" Language="en_US"><Text>International and domestic Trade Routes yield +2 [ICON_Gold] Gold and +1 [ICON_Culture] Culture. Mines on Luxury or Strategic resources yield +1 [ICON_Production] Production and +1 [ICON_Faith] Faith. Walls and Encampments provide +1 [ICON_Culture] Culture and +1 Loyalty. Units defending on or adjacent to a Spomenik gain +3 Combat Strength.</Text></Replace>
 
     <Replace Tag="LOC_LEADER_TITO_NAME" Language="en_US"><Text>Josip Broz Tito</Text></Replace>
     <Replace Tag="LOC_LEADER_DRAZA_NAME" Language="en_US"><Text>Draza Mihailovic</Text></Replace>
@@ -15,21 +15,21 @@
     <Replace Tag="LOC_LEADER_DUSAN_NAME" Language="en_US"><Text>Stefan Dusan</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_LEADER_BROTHERHOOD_UNITY_NAME" Language="en_US"><Text>Brotherhood, Unity and Five Year Plan</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_BROTHERHOOD_UNITY_DESCRIPTION" Language="en_US"><Text>Industrial Zones grant +2 [ICON_Production] Production and +2 [ICON_Science] Science. Campuses grant +2 [ICON_Production] Production. Under Communism: +25% [ICON_Production] Production and +25% [ICON_Science] Science in all cities.[NEWLINE][NEWLINE]Unique Unit: Partizani (replaces Infantry).</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_BROTHERHOOD_UNITY_DESCRIPTION" Language="en_US"><Text>While Communism is not your current government, cities with an Industrial Zone gain +1 [ICON_Production] Production and +1 [ICON_Science] Science. While Communism is your current government, all cities gain +100% [ICON_Production] Production and +100% [ICON_Science] Science.[NEWLINE][NEWLINE]Unique Unit: Partizani (replaces Infantry).</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_LEADER_MOUNTAIN_FOX_NAME" Language="en_US"><Text>The Mountain Fox</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_MOUNTAIN_FOX_DESCRIPTION" Language="en_US"><Text>+8 [ICON_Faith] Faith in every city. May purchase units, buildings, and districts with [ICON_Faith] Faith. Generate [ICON_Gold] Gold equal to your total [ICON_Faith] Faith output.[NEWLINE][NEWLINE]Unique Unit: Chetnik (replaces Musketman).</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_MOUNTAIN_FOX_DESCRIPTION" Language="en_US"><Text>Holy Sites gain +3 [ICON_Faith] Faith adjacency from Hills and +2 from Mountains. Land units can be purchased with [ICON_Faith] Faith at 20% lower cost. Cities with a Holy Site generate [ICON_Gold] Gold equal to their [ICON_Faith] Faith output.[NEWLINE][NEWLINE]Unique Unit: Chetnik (replaces Musketman).</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_LEADER_RALLY_OF_THE_PEOPLE_NAME" Language="en_US"><Text>Rally of the People</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_RALLY_OF_THE_PEOPLE_DESCRIPTION" Language="en_US"><Text>+2 [ICON_Culture] Culture and +10 Loyalty in all cities. War Weariness reduced by 50%. All units gain +10 Combat Strength.[NEWLINE][NEWLINE]Unique Unit: Neva-M (replaces Artillery).</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_RALLY_OF_THE_PEOPLE_DESCRIPTION" Language="en_US"><Text>Monuments and Broadcast Towers provide +100% [ICON_Culture] Culture and +2 Loyalty. Before the Industrial Era, War Weariness is increased by 50%; from the Industrial Era onward, it is reduced by 100%. Land units gain +10 Combat Strength when attacking enemy cities or districts.[NEWLINE][NEWLINE]Unique Unit: Neva-M (replaces Mobile SAM).</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_NAME" Language="en_US"><Text>Dusan's Code</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_DESCRIPTION" Language="en_US"><Text>All cities generate +2 [ICON_Culture] Culture and +2 Loyalty per turn.[NEWLINE][NEWLINE]Unique Unit: Almanska Garda (replaces Knight).</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_DESCRIPTION" Language="en_US"><Text>Conquered cities generate +2 [ICON_Culture] Culture and +2 Loyalty per turn. Capturing a city during a Golden or Heroic Age grants a Wildcard Policy slot until the end of the current era.[NEWLINE][NEWLINE]Unique Unit: Almanska Garda (replaces Knight).</Text></Replace>
 
     <Replace Tag="LOC_DIPLO_QUOTE_TITO" Language="en_US"><Text>Zivelo bratstvo i jedinstvo nasih naroda!</Text></Replace>
     <Replace Tag="LOC_DIPLO_QUOTE_DRAZA" Language="en_US"><Text>Za kralja i otadzbinu, sa verom u Boga!</Text></Replace>
     <Replace Tag="LOC_DIPLO_QUOTE_MILOSEVIC" Language="en_US"><Text>Niko ne sme da vas bije!</Text></Replace>
-    <Replace Tag="LOC_DIPLO_QUOTE_DUSAN" Language="en_US"><Text>Carstvo Nebesko i zemaljsko - zakonom i maceem.</Text></Replace>
+    <Replace Tag="LOC_DIPLO_QUOTE_DUSAN" Language="en_US"><Text>Carstvo Nebesko i zemaljsko - zakonom i macem.</Text></Replace>
 
     <!-- Dawn of Man / loading-screen text (shown with leader portrait at game start) -->
     <Replace Tag="LOC_LOADING_INFO_LEADER_TITO" Language="en_US"><Text>From the first stirring of life beneath the water, to the great beasts of the Stone Age, to man taking his first upright steps — you have come far. Now, Josip Broz Tito, forge brotherhood and unity across the mountains and valleys of Serbia, and lead your people through the storms of the industrial age.</Text></Replace>
@@ -41,19 +41,19 @@
     <Replace Tag="LOC_BUILDING_MANASTIR_DESCRIPTION" Language="en_US"><Text>Serbian unique building that replaces the Temple.[NEWLINE]+3 [ICON_Faith] Faith, +1 [ICON_Culture] Culture, and 1 Great Work of Relic slot. Requires a Shrine.</Text></Replace>
 
     <Replace Tag="LOC_IMPROVEMENT_SPOMENIK_NAME" Language="en_US"><Text>Spomenik</Text></Replace>
-    <Replace Tag="LOC_IMPROVEMENT_SPOMENIK_DESCRIPTION" Language="en_US"><Text>Serbian unique improvement. Unlocked at Civil Engineering. Build on Hills.[NEWLINE]+2 [ICON_Culture] Culture, +1 [ICON_Faith] Faith, +1 Appeal. Provides Tourism equal to Culture yield after Flight is researched. Cannot be built adjacent to another Spomenik.</Text></Replace>
+    <Replace Tag="LOC_IMPROVEMENT_SPOMENIK_DESCRIPTION" Language="en_US"><Text>Serbian unique improvement. Unlocked at Civil Engineering. Build on Hills or adjacent to Mountains.[NEWLINE]+2 [ICON_Culture] Culture, +1 [ICON_Faith] Faith, and +1 Appeal. Units defending on or adjacent to a Spomenik gain +3 Combat Strength. Provides [ICON_Tourism] Tourism equal to its Culture yield after researching Flight. Cannot be built adjacent to another Spomenik.</Text></Replace>
 
     <Replace Tag="LOC_UNIT_PARTIZANI_NAME" Language="en_US"><Text>Partizani</Text></Replace>
-    <Replace Tag="LOC_UNIT_PARTIZANI_DESCRIPTION" Language="en_US"><Text>Tito's unique Infantry replacement.[NEWLINE]75 Combat Strength. +7 Combat Strength when fighting in Hills or Woods. Cheaper to produce and maintain.</Text></Replace>
+    <Replace Tag="LOC_UNIT_PARTIZANI_DESCRIPTION" Language="en_US"><Text>Tito's unique Infantry replacement.[NEWLINE]75 Combat Strength. +7 Combat Strength when fighting in Hills, Woods, or Rainforest. Cheaper to produce and maintain.</Text></Replace>
 
     <Replace Tag="LOC_UNIT_CHETNIK_NAME" Language="en_US"><Text>Chetnik</Text></Replace>
     <Replace Tag="LOC_UNIT_CHETNIK_DESCRIPTION" Language="en_US"><Text>Draza's unique Musketman replacement.[NEWLINE]+2 Movement on Hills. +10 Combat Strength when defending on Hills.</Text></Replace>
 
     <Replace Tag="LOC_UNIT_NEVA_M_NAME" Language="en_US"><Text>Neva-M</Text></Replace>
-    <Replace Tag="LOC_UNIT_NEVA_M_DESCRIPTION" Language="en_US"><Text>Milosevic's unique Artillery replacement.[NEWLINE]65 Combat Strength, 85 Bombard Strength, Range 2. Strong anti-air. "Sorry we didn't know it was invisible."</Text></Replace>
+    <Replace Tag="LOC_UNIT_NEVA_M_DESCRIPTION" Language="en_US"><Text>Milosevic's unique Mobile SAM replacement.[NEWLINE]+100 Anti-Air Combat Strength against aircraft. "Sorry, we didn't know it was invisible."</Text></Replace>
 
     <Replace Tag="LOC_UNIT_ALEMANNIC_GUARD_NAME" Language="en_US"><Text>Almanska Garda</Text></Replace>
-    <Replace Tag="LOC_UNIT_ALEMANNIC_GUARD_DESCRIPTION" Language="en_US"><Text>Dusan's unique Knight replacement.[NEWLINE]+7 Combat Strength when fighting in foreign territory. Cheaper to produce and maintain.</Text></Replace>
+    <Replace Tag="LOC_UNIT_ALEMANNIC_GUARD_DESCRIPTION" Language="en_US"><Text>Dusan's unique Knight replacement.[NEWLINE]+5 Combat Strength outside your territory. Maintenance is 25% lower than the Knight's.</Text></Replace>
 
     <Replace Tag="LOC_CITY_NAME_BEOGRAD" Language="en_US"><Text>Beograd</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_NOVI_SAD" Language="en_US"><Text>Novi Sad</Text></Replace>

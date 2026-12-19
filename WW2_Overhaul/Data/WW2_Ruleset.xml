@@ -1,62 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  WW2 Overhaul Ruleset
+  Uses Gathering Storm gameplay with a Europe-only WWII roster and map.
+  Key requirements:
+    - GameCore = Expansion2
+    - PlayerLeader uses the native Expansion2 domain; MapLeaders limits WW2 roster.
+-->
 <GameInfo>
+
   <RuleSets>
     <Row>
       <RuleSetType>RULESET_WW2</RuleSetType>
       <Name>LOC_RULESET_WW2_NAME</Name>
       <Description>LOC_RULESET_WW2_DESCRIPTION</Description>
+      <GameCore>Expansion2</GameCore>
       <SupportsSinglePlayer>1</SupportsSinglePlayer>
       <SupportsMultiPlayer>1</SupportsMultiPlayer>
       <SortIndex>25</SortIndex>
     </Row>
   </RuleSets>
 
+  <!--
+    Domain overrides — these tell the Advanced Setup screen which lists to use.
+    MapLeaders restricts the included Europe map to WWII civilizations.
+  -->
   <RulesetDomainOverrides>
-    <Row Ruleset="RULESET_WW2" ParameterId="GameStartEra" Domain="WW2Eras"/>
+    <Row Ruleset="RULESET_WW2" ParameterId="PlayerLeader" Domain="Players:Expansion2_Players"/>
     <Row Ruleset="RULESET_WW2" ParameterId="Map" Domain="WW2Maps"/>
-    <!-- Force civ picker to only show WW2 civs (no Persia, no Rome, etc.) -->
-    <Row Ruleset="RULESET_WW2" ParameterId="CivilizationPlayer" Domain="WW2Players"/>
+    <Row Ruleset="RULESET_WW2" ParameterId="GameStartEra" Domain="WW2Eras"/>
+    <Row Ruleset="RULESET_WW2" ParameterId="WW2_Territory" Domain="WW2Territories"/>
+    <Row Ruleset="RULESET_WW2" ParameterId="WW2_SupplyMode" Domain="WW2SupplyModes"/>
   </RulesetDomainOverrides>
 
   <DomainValues>
+    <Row Domain="WW2Maps" Value="PlayEuropeAgain.lua" Name="LOC_PLAYEUROPEAGAIN_NAME" Description="LOC_PLAYEUROPEAGAIN_DESC" SortIndex="1"/>
+    <Row Domain="WW2Maps" Value="LargeEurope.lua" Name="LOC_LARGE_EUROPE_NAME" Description="LOC_LARGE_EUROPE_DESC" SortIndex="2"/>
+    <Row Domain="WW2Maps" Value="WW2_Europe.lua" Name="LOC_MAP_WW2_EUROPE_NAME" Description="LOC_MAP_WW2_EUROPE_DESCRIPTION" SortIndex="3"/>
+
+    <!-- Start Era choices -->
     <Row Domain="WW2Eras" Value="ERA_INDUSTRIAL" Name="LOC_ERA_NAME_INDUSTRIAL" Description="LOC_ERA_INDUSTRIAL_DESCRIPTION" SortIndex="10"/>
-    <Row Domain="WW2Eras" Value="ERA_MODERN"     Name="LOC_ERA_NAME_MODERN"     Description="LOC_ERA_MODERN_DESCRIPTION"     SortIndex="20"/>
+    <Row Domain="WW2Eras" Value="ERA_MODERN" Name="LOC_ERA_NAME_MODERN" Description="LOC_ERA_MODERN_DESCRIPTION" SortIndex="20"/>
 
-    <!-- Europe map is the only map offered under WW2 ruleset -->
-    <Row Domain="WW2Maps" Value="WW2_Europe.lua" Name="LOC_MAP_WW2_EUROPE_NAME" Description="LOC_MAP_WW2_EUROPE_DESCRIPTION" SortIndex="10"/>
-
-    <!-- WW2 civ domain: only historically appropriate nations on the Europe theatre map -->
-    <!-- Major Allied Powers -->
-    <Row Domain="WW2Players" Value="CIVILIZATION_ENGLAND"     Name="LOC_CIVILIZATION_ENGLAND_NAME"     SortIndex="10"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_FRANCE"      Name="LOC_CIVILIZATION_FRANCE_NAME"      SortIndex="20"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_RUSSIA"      Name="LOC_CIVILIZATION_RUSSIA_NAME"      SortIndex="30"/>
-    <!-- Major Axis Powers -->
-    <Row Domain="WW2Players" Value="CIVILIZATION_GERMANY"     Name="LOC_CIVILIZATION_GERMANY_NAME"     SortIndex="40"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_ROME"        Name="LOC_CIVILIZATION_ROME_NAME"        SortIndex="50"/>
-    <!-- European nations -->
-    <Row Domain="WW2Players" Value="CIVILIZATION_POLAND"      Name="LOC_CIVILIZATION_POLAND_NAME"      SortIndex="60"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_HUNGARY"     Name="LOC_CIVILIZATION_HUNGARY_NAME"     SortIndex="70"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_SPAIN"       Name="LOC_CIVILIZATION_SPAIN_NAME"       SortIndex="80"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_NETHERLANDS" Name="LOC_CIVILIZATION_NETHERLANDS_NAME" SortIndex="90"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_NORWAY"      Name="LOC_CIVILIZATION_NORWAY_NAME"      SortIndex="100"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_SWEDEN"      Name="LOC_CIVILIZATION_SWEDEN_NAME"      SortIndex="110"/>
-    <Row Domain="WW2Players" Value="CIVILIZATION_GREECE"      Name="LOC_CIVILIZATION_GREECE_NAME"      SortIndex="120"/>
-    <!-- Serbia / Yugoslavia from Serbia Civ Pack -->
-    <Row Domain="WW2Players" Value="CIVILIZATION_SERBIA"         Name="LOC_CIVILIZATION_SERBIA_NAME"         SortIndex="130"/>
-    <!-- WW2 built-in Yugoslavia (fallback if Serbia Pack absent) -->
-    <Row Domain="WW2Players" Value="CIVILIZATION_WW2_YUGOSLAVIA" Name="LOC_CIVILIZATION_WW2_YUGOSLAVIA_NAME" SortIndex="140"/>
+    <!-- Optional territory override -->
+    <Row Domain="WW2Territories" Value="TERRITORY_AUTO" Name="LOC_WW2_TERR_AUTO" Description="LOC_WW2_TERR_AUTO_DESC" SortIndex="1"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_GERMANY" Name="LOC_WW2_TERR_GERMANY" Description="LOC_WW2_TERR_GERMANY_DESC" SortIndex="10"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_BRITAIN" Name="LOC_WW2_TERR_BRITAIN" Description="LOC_WW2_TERR_BRITAIN_DESC" SortIndex="20"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_FRANCE" Name="LOC_WW2_TERR_FRANCE" Description="LOC_WW2_TERR_FRANCE_DESC" SortIndex="30"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_ITALY" Name="LOC_WW2_TERR_ITALY" Description="LOC_WW2_TERR_ITALY_DESC" SortIndex="40"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_SPAIN" Name="LOC_WW2_TERR_SPAIN" Description="LOC_WW2_TERR_SPAIN_DESC" SortIndex="50"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_RUSSIA" Name="LOC_WW2_TERR_RUSSIA" Description="LOC_WW2_TERR_RUSSIA_DESC" SortIndex="60"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_POLAND" Name="LOC_WW2_TERR_POLAND" Description="LOC_WW2_TERR_POLAND_DESC" SortIndex="70"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_HUNGARY" Name="LOC_WW2_TERR_HUNGARY" Description="LOC_WW2_TERR_HUNGARY_DESC" SortIndex="80"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_SERBIA" Name="LOC_WW2_TERR_SERBIA" Description="LOC_WW2_TERR_SERBIA_DESC" SortIndex="90"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_GREECE" Name="LOC_WW2_TERR_GREECE" Description="LOC_WW2_TERR_GREECE_DESC" SortIndex="100"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_NETHERLANDS" Name="LOC_WW2_TERR_NETHERLANDS" Description="LOC_WW2_TERR_NETHERLANDS_DESC" SortIndex="110"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_NORWAY" Name="LOC_WW2_TERR_NORWAY" Description="LOC_WW2_TERR_NORWAY_DESC" SortIndex="120"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_SWEDEN" Name="LOC_WW2_TERR_SWEDEN" Description="LOC_WW2_TERR_SWEDEN_DESC" SortIndex="130"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_PORTUGAL" Name="LOC_WW2_TERR_PORTUGAL" Description="LOC_WW2_TERR_PORTUGAL_DESC" SortIndex="140"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_TURKEY" Name="LOC_WW2_TERR_TURKEY" Description="LOC_WW2_TERR_TURKEY_DESC" SortIndex="150"/>
+    <Row Domain="WW2Territories" Value="TERRITORY_BYZANTIUM" Name="LOC_WW2_TERR_BYZANTIUM" Description="LOC_WW2_TERR_BYZANTIUM_DESC" SortIndex="160"/>
+    <Row Domain="WW2SupplyModes" Value="SUPPLY_SIMPLE" Name="LOC_WW2_SUPPLY_SIMPLE" Description="LOC_WW2_SUPPLY_SIMPLE_DESC" SortIndex="1"/>
+    <Row Domain="WW2SupplyModes" Value="SUPPLY_ROAD_NETWORK" Name="LOC_WW2_SUPPLY_ROAD" Description="LOC_WW2_SUPPLY_ROAD_DESC" SortIndex="2"/>
   </DomainValues>
 
+  <!-- Default values when the ruleset is selected -->
   <ConfigurationUpdates>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
          TargetGroup="Game" TargetId="GAME_START_ERA" TargetValue="ERA_INDUSTRIAL" Hash="1"/>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
-         TargetGroup="Map" TargetId="MAP_SCRIPT" TargetValue="WW2_Europe.lua" Hash="0"/>
+         TargetGroup="Map" TargetId="MAP_SIZE" TargetValue="MAPSIZE_LARGE" Hash="0"/>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
-         TargetGroup="Map" TargetId="MAP_SIZE" TargetValue="MAPSIZE_LARGE" Hash="1"/>
+         TargetGroup="Game" TargetId="CITY_STATE_COUNT" TargetValue="0" Hash="0"/>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
          TargetGroup="Game" TargetId="GAME_NO_GOODY_HUTS" TargetValue="1" Hash="0"/>
-    <!-- Victory conditions: Domination only -->
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
          TargetGroup="Game" TargetId="VICTORY_DOMINATION" TargetValue="1" Hash="0"/>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
@@ -69,25 +85,22 @@
          TargetGroup="Game" TargetId="VICTORY_DIPLOMATIC" TargetValue="0" Hash="0"/>
     <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
          TargetGroup="Game" TargetId="VICTORY_SCORE" TargetValue="0" Hash="0"/>
-    <!-- Force city-states to 0 -->
-    <Row SourceGroup="Game" SourceId="RULESET" SourceValue="RULESET_WW2"
-         TargetGroup="Game" TargetId="CITY_STATE_COUNT" TargetValue="0" Hash="0"/>
   </ConfigurationUpdates>
 
+  <!-- Extra options that only appear under this ruleset -->
   <Parameters>
     <Row Key1="Ruleset" Key2="RULESET_WW2"
-         ParameterId="GameStartEra"
-         Name="LOC_GAME_START_ERA"
-         Description="LOC_WW2_START_ERA_LOCKED_DESC"
-         Domain="WW2Eras"
-         DefaultValue="ERA_INDUSTRIAL"
-         ConfigurationGroup="Game"
-         ConfigurationId="GAME_START_ERA"
-         ValueNameConfigurationId="GAME_START_ERA_NAME"
-         Hash="1"
-         GroupId="GameOptions"
-         ReadOnly="1"
-         SortIndex="60"/>
-    <!-- REMOVED: WW2_ARMY_DOCTRINE parameter (now handled as in-game unit selection) -->
+         ParameterId="GameStartEra" Name="LOC_GAME_START_ERA" Description="LOC_WW2_START_ERA_LOCKED_DESC"
+         Domain="WW2Eras" DefaultValue="ERA_INDUSTRIAL" ConfigurationGroup="Game" ConfigurationId="GAME_START_ERA"
+         Hash="1" GroupId="GameOptions" ReadOnly="1" SortIndex="60"/>
+    <Row Key1="Ruleset" Key2="RULESET_WW2"
+         ParameterId="WW2_Territory" Name="LOC_WW2_START_POSITION_NAME" Description="LOC_WW2_START_POSITION_DESC"
+         Domain="WW2Territories" DefaultValue="TERRITORY_AUTO" ConfigurationGroup="Game" ConfigurationId="WW2_TERRITORY"
+         GroupId="GameOptions" SortIndex="55"/>
+    <Row Key1="Ruleset" Key2="RULESET_WW2"
+         ParameterId="WW2_SupplyMode" Name="LOC_WW2_SUPPLY_MODE_NAME" Description="LOC_WW2_SUPPLY_MODE_DESC"
+         Domain="WW2SupplyModes" DefaultValue="SUPPLY_SIMPLE" ConfigurationGroup="Game" ConfigurationId="WW2_SUPPLY_MODE"
+         GroupId="GameOptions" SortIndex="50"/>
   </Parameters>
+
 </GameInfo>

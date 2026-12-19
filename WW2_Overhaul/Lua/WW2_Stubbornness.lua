@@ -1,5 +1,7 @@
 -- National Stubbornness surge: lose cities → +25% Prod +8 CS for 25 turns, then 5-turn cooldown
--- State persisted in GameConfiguration for save/load.
+-- State persisted in player properties for save/load.
+
+if GameConfiguration.GetValue("RULESET") ~= "RULESET_WW2" then return end
 
 local DURATION = 25
 local COOLDOWN = 5
@@ -9,13 +11,16 @@ local function Key(playerID, field)
 end
 
 local function GetNum(playerID, field, default)
-  local v = GameConfiguration.GetValue(Key(playerID, field))
+  local player = Players[playerID]
+  local v = player and player:GetProperty(Key(playerID, field))
   if v == nil then return default end
   return tonumber(v) or default
 end
 
 local function SetNum(playerID, field, value)
-  GameConfiguration.SetValue(Key(playerID, field), value)
+  local player = Players[playerID]
+  if not player then return end
+  player:SetProperty(Key(playerID, field), value)
 end
 
 local function GetCityCount(playerID)
@@ -32,6 +37,16 @@ local function AttachSurge(playerID)
   p:AttachModifierByID("WW2_STUBBORN_SURGE_CS")
   if playerID == Game.GetLocalPlayer() then
     print("[WW2] National Stubbornness ACTIVATED: +25% Production & +8 CS for 25 turns")
+  end
+end
+
+local function CancelSurge(playerID)
+  local p = Players[playerID]
+  if not p then return end
+  p:AttachModifierByID("WW2_STUBBORN_SURGE_PROD_CANCEL")
+  p:AttachModifierByID("WW2_STUBBORN_SURGE_CS_CANCEL")
+  if playerID == Game.GetLocalPlayer() then
+    print("[WW2] National Stubbornness ended. 5-turn cooldown.")
   end
 end
 
@@ -59,10 +74,8 @@ local function OnTurn(playerID, isFirstTime)
     activeTurns = activeTurns - 1
     SetNum(playerID, "ACTIVE", activeTurns)
     if activeTurns <= 0 then
+      CancelSurge(playerID)
       SetNum(playerID, "COOLDOWN", COOLDOWN)
-      if playerID == Game.GetLocalPlayer() then
-        print("[WW2] National Stubbornness ended. 5-turn cooldown.")
-      end
     end
   end
 

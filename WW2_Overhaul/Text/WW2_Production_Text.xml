@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <BaseGameText>
+    <Replace Tag="LOC_WW2_SUPPLY_MODE_NAME" Text="Supply System"/>
+    <Replace Tag="LOC_WW2_SUPPLY_MODE_DESC" Text="Choose how land units receive supplies."/>
+    <Replace Tag="LOC_WW2_SUPPLY_SIMPLE" Text="Simplified Supply"/>
+    <Replace Tag="LOC_WW2_SUPPLY_SIMPLE_DESC" Text="Cities and supply stations supply land units within 5 tiles. Unsupplied units at war take 60 damage each turn."/>
+    <Replace Tag="LOC_WW2_SUPPLY_ROAD" Text="Road-Network Supply"/>
+    <Replace Tag="LOC_WW2_SUPPLY_ROAD_DESC" Text="Land units must be on or adjacent to your road network connected to a city or supply station. Unsupplied units on land at war take 70 damage each turn."/>
+    <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_NAME" Text="Join the Axis"/>
+    <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_DESCRIPTION" Text="Join the Axis bloc. Equip only one faction policy; bloc members join wars involving another member."/>
+    <Replace Tag="LOC_POLICY_WW2_ALLIES_NAME" Text="Join the Allies"/>
+    <Replace Tag="LOC_POLICY_WW2_ALLIES_DESCRIPTION" Text="Join the Allies bloc. Equip only one faction policy; bloc members join wars involving another member."/>
+    <Replace Tag="LOC_POLICY_WW2_COMINTERN_NAME" Text="Join the Comintern"/>
+    <Replace Tag="LOC_POLICY_WW2_COMINTERN_DESCRIPTION" Text="Join the Comintern bloc. Equip only one faction policy; bloc members join wars involving another member."/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_INFANTRY_NAME" Text="Infantry Factory Line"/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_INFANTRY_DESCRIPTION" Text="A permanent city specialization: +30% Production toward melee, ranged, anti-cavalry, recon, and support units. Requires an Industrial Zone."/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_ARMOR_NAME" Text="Armor Factory Line"/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_ARMOR_DESCRIPTION" Text="A permanent city specialization: +30% Production toward heavy cavalry, including tanks. Requires an Industrial Zone."/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_NAVAL_NAME" Text="Naval Factory Line"/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_NAVAL_DESCRIPTION" Text="A permanent city specialization: +30% Production toward naval units. Requires an Industrial Zone."/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_AIR_NAME" Text="Air Factory Line"/>
+    <Replace Tag="LOC_POLICY_WW2_FOCUS_AIR_DESCRIPTION" Text="A permanent city specialization: +30% Production toward fighter and bomber units. Requires an Industrial Zone."/>
+  </BaseGameText>
+</GameData>

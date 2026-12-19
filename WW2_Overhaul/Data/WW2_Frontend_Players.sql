@@ -1,40 +1,6 @@
--- WW2 Overhaul: Frontend player registrations
--- Registers all WW2-legal civs in the Expansion2 domain
--- so they appear in the Create Game → Civ picker.
--- Serbia Pack leaders (Tito, Draza) are the WW2-era ones;
--- Milosevic is included for completeness.
--- Yugoslavia is also registered as a built-in fallback if Serbia Pack is absent.
+-- Build a map-specific Europe and Mediterranean roster without changing other maps.
 
--- ============================================================
--- Serbia (from Serbia Civ Pack) — WW2-era leaders only shown
--- ============================================================
--- Note: The Serbia Pack already registers these in Leader_Config.sql.
--- We just make sure the WW2 domain picks them up too.
--- If the Serbia Pack is not installed these rows are harmless (IGNORE).
-
-INSERT OR IGNORE INTO Players
-    (Domain, CivilizationType, CivilizationName, CivilizationIcon,
-     CivilizationAbilityName, CivilizationAbilityDescription, CivilizationAbilityIcon,
-     LeaderType, LeaderName, LeaderIcon,
-     LeaderAbilityName, LeaderAbilityDescription, LeaderAbilityIcon)
-VALUES
-    -- Tito (WW2-era Partisan leader)
-    ('Players:Expansion2_Players',
-     'CIVILIZATION_SERBIA', 'LOC_CIVILIZATION_SERBIA_NAME', 'ICON_CIVILIZATION_SERBIA',
-     'LOC_TRAIT_CIVILIZATION_SERBIA_NAME', 'LOC_TRAIT_CIVILIZATION_SERBIA_DESCRIPTION', 'ICON_CIVILIZATION_SERBIA',
-     'LEADER_TITO', 'LOC_LEADER_TITO_NAME', 'ICON_LEADER_TITO',
-     'LOC_TRAIT_LEADER_BROTHERHOOD_UNITY_NAME', 'LOC_TRAIT_LEADER_BROTHERHOOD_UNITY_DESCRIPTION', 'ICON_LEADER_TITO'),
-
-    -- Draza (WW2-era Chetnik leader)
-    ('Players:Expansion2_Players',
-     'CIVILIZATION_SERBIA', 'LOC_CIVILIZATION_SERBIA_NAME', 'ICON_CIVILIZATION_SERBIA',
-     'LOC_TRAIT_CIVILIZATION_SERBIA_NAME', 'LOC_TRAIT_CIVILIZATION_SERBIA_DESCRIPTION', 'ICON_CIVILIZATION_SERBIA',
-     'LEADER_DRAZA', 'LOC_LEADER_DRAZA_NAME', 'ICON_LEADER_DRAZA',
-     'LOC_TRAIT_LEADER_MOUNTAIN_FOX_NAME', 'LOC_TRAIT_LEADER_MOUNTAIN_FOX_DESCRIPTION', 'ICON_LEADER_DRAZA');
-
--- ============================================================
--- Yugoslavia (built-in WW2 civ — fallback when Pack absent)
--- ============================================================
+-- Register the WW2 Yugoslavia leader for the native Expansion2 player domain.
 INSERT OR REPLACE INTO Players
     (Domain, CivilizationType, CivilizationName, CivilizationIcon,
      CivilizationAbilityName, CivilizationAbilityDescription, CivilizationAbilityIcon,
@@ -54,3 +20,56 @@ VALUES
      'LOC_TRAIT_LEADER_WW2_TITO_NAME',
      'LOC_TRAIT_LEADER_WW2_TITO_DESCRIPTION',
      'ICON_LEADER_TITO');
+
+DELETE FROM MapLeaders WHERE Map IN ('WW2_Europe.lua', 'PlayEuropeAgain.lua', 'LargeEurope.lua');
+
+INSERT OR IGNORE INTO MapLeaders (Map, LeaderType)
+SELECT m.Map, p.LeaderType
+FROM Players p
+CROSS JOIN (
+    SELECT 'WW2_Europe.lua' AS Map
+    UNION ALL SELECT 'PlayEuropeAgain.lua'
+    UNION ALL SELECT 'LargeEurope.lua'
+) m
+WHERE p.Domain = 'Players:Expansion2_Players'
+  AND p.CivilizationType IN (
+    'CIVILIZATION_ALBANIA',
+    'CIVILIZATION_ARABIA',
+    'CIVILIZATION_AUSTRIA',
+    'CIVILIZATION_BABYLON',
+    'CIVILIZATION_BELGIUM',
+    'CIVILIZATION_BULGARIA',
+    'CIVILIZATION_BYZANTIUM',
+    'CIVILIZATION_CZECHOSLOVAKIA',
+    'CIVILIZATION_DENMARK',
+    'CIVILIZATION_EGYPT',
+    'CIVILIZATION_ENGLAND',
+    'CIVILIZATION_FINLAND',
+    'CIVILIZATION_FRANCE',
+    'CIVILIZATION_GAUL',
+    'CIVILIZATION_GEORGIA',
+    'CIVILIZATION_GERMANY',
+    'CIVILIZATION_GREECE',
+    'CIVILIZATION_HUNGARY',
+    'CIVILIZATION_MACEDON',
+    'CIVILIZATION_NETHERLANDS',
+    'CIVILIZATION_NORWAY',
+    'CIVILIZATION_NUBIA',
+    'CIVILIZATION_POLAND',
+    'CIVILIZATION_PHOENICIA',
+    'CIVILIZATION_PORTUGAL',
+    'CIVILIZATION_PERSIA',
+    'CIVILIZATION_ROME',
+    'CIVILIZATION_RUSSIA',
+    'CIVILIZATION_SCOTLAND',
+    'CIVILIZATION_SCYTHIA',
+    'CIVILIZATION_SERBIA',
+    'CIVILIZATION_SPAIN',
+    'CIVILIZATION_SWEDEN',
+    'CIVILIZATION_TURKEY',
+    'CIVILIZATION_OTTOMAN',
+    'CIVILIZATION_UKRAINE',
+    'CIVILIZATION_ROMANIA',
+    'CIVILIZATION_SUMERIA',
+    'CIVILIZATION_WW2_YUGOSLAVIA'
+  );
