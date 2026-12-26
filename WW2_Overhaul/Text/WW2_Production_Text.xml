@@ -3,10 +3,12 @@
   <BaseGameText>
     <Replace Tag="LOC_WW2_SUPPLY_MODE_NAME" Text="Supply System"/>
     <Replace Tag="LOC_WW2_SUPPLY_MODE_DESC" Text="Choose how land units receive supplies."/>
+    <Replace Tag="LOC_WW2_HISTORICAL_MODE_NAME" Text="Historical Playthrough"/>
+    <Replace Tag="LOC_WW2_HISTORICAL_MODE_DESC" Text="When enabled, AI nations follow real WW2 timelines: Germany invades Poland (Sep 1939), Allies enter war, Winter War (Dec 1939), Denmark/Norway (Apr 1940), Low Countries/France (May 1940), Italy joins Axis (Jun 1940), Greece (Oct 1940), Yugoslavia/Serbia (Apr 1941), USSR/Barbarossa (Jun 1941), and USA (Dec 1941). Human players are never forced to declare war."/>
     <Replace Tag="LOC_WW2_SUPPLY_SIMPLE" Text="Simplified Supply"/>
-    <Replace Tag="LOC_WW2_SUPPLY_SIMPLE_DESC" Text="Cities and supply stations supply land units within 5 tiles. Unsupplied units at war take 60 damage each turn."/>
+    <Replace Tag="LOC_WW2_SUPPLY_SIMPLE_DESC" Text="Cities and Supply Stations supply within 5 tiles (Supply Depots extend to 9 tiles). Friendly territory and 2 tiles beyond your borders are always supplied. Units deep in enemy territory outside supply take 60 damage each turn at war."/>
     <Replace Tag="LOC_WW2_SUPPLY_ROAD" Text="Road-Network Supply"/>
-    <Replace Tag="LOC_WW2_SUPPLY_ROAD_DESC" Text="Land units must be on or adjacent to your road network connected to a city or supply station. Unsupplied units on land at war take 70 damage each turn."/>
+    <Replace Tag="LOC_WW2_SUPPLY_ROAD_DESC" Text="Road-connected cities and Supply Stations supply your territory, 2 tiles beyond your borders, and within 9 tiles of Supply Depots. Units deep in enemy territory outside supply take 70 damage each turn at war."/>
     <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_NAME" Text="Join the Axis"/>
     <Replace Tag="LOC_POLICY_WW2_AXIS_ALIGN_DESCRIPTION" Text="Join the Axis bloc. Equip only one faction policy; bloc members join wars involving another member."/>
     <Replace Tag="LOC_POLICY_WW2_ALLIES_NAME" Text="Join the Allies"/>

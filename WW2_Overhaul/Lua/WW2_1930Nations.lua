@@ -21,7 +21,6 @@ local HOMELANDS = {
   CIVILIZATION_MACEDON     = { rx = 0.60, ry = 0.30, city = "Skopje" },
   CIVILIZATION_STR_SERBIA  = { rx = 0.55, ry = 0.39, city = "Belgrade" },
   CIVILIZATION_SERBIA      = { rx = 0.55, ry = 0.39, city = "Belgrade" },
-  CIVILIZATION_WW2_YUGOSLAVIA = { rx = 0.55, ry = 0.39, city = "Belgrade" },
   CIVILIZATION_NORWAY      = { rx = 0.42, ry = 0.82, city = "Oslo" },
   CIVILIZATION_SWEDEN      = { rx = 0.51, ry = 0.79, city = "Stockholm" },
   CIVILIZATION_OTTOMAN     = { rx = 0.75, ry = 0.35, city = "Ankara" },

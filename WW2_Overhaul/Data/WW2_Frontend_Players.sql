@@ -1,75 +1,35 @@
--- Build a map-specific Europe and Mediterranean roster without changing other maps.
+-- Limit the scenario map to civilizations that fit the September 1939 theatre.
+-- Italy uses Rome and the USSR uses Russia; Serbia comes from Serbia Civilization Pack.
 
--- Register the WW2 Yugoslavia leader for the native Expansion2 player domain.
-INSERT OR REPLACE INTO Players
-    (Domain, CivilizationType, CivilizationName, CivilizationIcon,
-     CivilizationAbilityName, CivilizationAbilityDescription, CivilizationAbilityIcon,
-     LeaderType, LeaderName, LeaderIcon,
-     LeaderAbilityName, LeaderAbilityDescription, LeaderAbilityIcon)
-VALUES
-    ('Players:Expansion2_Players',
-     'CIVILIZATION_WW2_YUGOSLAVIA',
-     'LOC_CIVILIZATION_WW2_YUGOSLAVIA_NAME',
-     'ICON_CIVILIZATION_SERBIA',
-     'LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_NAME',
-     'LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION',
-     'ICON_CIVILIZATION_SERBIA',
-     'LEADER_WW2_TITO',
-     'LOC_LEADER_WW2_TITO_NAME',
-     'ICON_LEADER_TITO',
-     'LOC_TRAIT_LEADER_WW2_TITO_NAME',
-     'LOC_TRAIT_LEADER_WW2_TITO_DESCRIPTION',
-     'ICON_LEADER_TITO');
-
-DELETE FROM MapLeaders WHERE Map IN ('WW2_Europe.lua', 'PlayEuropeAgain.lua', 'LargeEurope.lua');
+DELETE FROM MapLeaders WHERE Map = 'WW2_Europe.lua';
 
 INSERT OR IGNORE INTO MapLeaders (Map, LeaderType)
-SELECT m.Map, p.LeaderType
+SELECT 'WW2_Europe.lua', p.LeaderType
 FROM Players p
-CROSS JOIN (
-    SELECT 'WW2_Europe.lua' AS Map
-    UNION ALL SELECT 'PlayEuropeAgain.lua'
-    UNION ALL SELECT 'LargeEurope.lua'
-) m
 WHERE p.Domain = 'Players:Expansion2_Players'
   AND p.CivilizationType IN (
     'CIVILIZATION_ALBANIA',
-    'CIVILIZATION_ARABIA',
-    'CIVILIZATION_AUSTRIA',
-    'CIVILIZATION_BABYLON',
     'CIVILIZATION_BELGIUM',
     'CIVILIZATION_BULGARIA',
-    'CIVILIZATION_BYZANTIUM',
     'CIVILIZATION_CZECHOSLOVAKIA',
     'CIVILIZATION_DENMARK',
     'CIVILIZATION_EGYPT',
     'CIVILIZATION_ENGLAND',
     'CIVILIZATION_FINLAND',
     'CIVILIZATION_FRANCE',
-    'CIVILIZATION_GAUL',
-    'CIVILIZATION_GEORGIA',
     'CIVILIZATION_GERMANY',
     'CIVILIZATION_GREECE',
     'CIVILIZATION_HUNGARY',
-    'CIVILIZATION_MACEDON',
     'CIVILIZATION_NETHERLANDS',
     'CIVILIZATION_NORWAY',
-    'CIVILIZATION_NUBIA',
     'CIVILIZATION_POLAND',
-    'CIVILIZATION_PHOENICIA',
     'CIVILIZATION_PORTUGAL',
     'CIVILIZATION_PERSIA',
     'CIVILIZATION_ROME',
     'CIVILIZATION_RUSSIA',
-    'CIVILIZATION_SCOTLAND',
-    'CIVILIZATION_SCYTHIA',
     'CIVILIZATION_SERBIA',
     'CIVILIZATION_SPAIN',
     'CIVILIZATION_SWEDEN',
     'CIVILIZATION_TURKEY',
-    'CIVILIZATION_OTTOMAN',
-    'CIVILIZATION_UKRAINE',
-    'CIVILIZATION_ROMANIA',
-    'CIVILIZATION_SUMERIA',
-    'CIVILIZATION_WW2_YUGOSLAVIA'
+    'CIVILIZATION_ROMANIA'
   );

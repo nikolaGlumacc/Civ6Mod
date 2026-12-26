@@ -10,7 +10,6 @@ local RAN = false
 local SERBIA_CIVS = {
   CIVILIZATION_STR_SERBIA = true,
   CIVILIZATION_SERBIA = true,
-  CIVILIZATION_WW2_YUGOSLAVIA = true,
 }
 
 local ANCHOR_CIVS = {
@@ -22,7 +21,7 @@ local ANCHOR_CIVS = {
   CIVILIZATION_ROME = true,
 }
 
-local BELGRADE_RX, BELGRADE_RY = 0.52, 0.42
+local BELGRADE_RX, BELGRADE_RY = 0.4928, 0.3529
 local BELGRADE_NAME_PROPERTY = "WW2_SERBIA_CAPITAL_NAMED"
 
 local function CivName(player)

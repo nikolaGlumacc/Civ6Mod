@@ -58,11 +58,11 @@
     <Row CivilizationType="CIVILIZATION_SERBIA" CityName="LOC_CITY_NAME_PROKUPLJE"/>
   </CityNames>
 
-  <!-- Prefer hills start (Serbia highlands) -->
+  <!-- Prefer hills start (Serbia highlands); InsertOrIgnore avoids collision with WW2_EuropeStart.sql -->
   <StartBiasTerrains>
-    <Row CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_GRASS_HILLS" Tier="3"/>
-    <Row CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_PLAINS_HILLS" Tier="3"/>
-    <Row CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_GRASS" Tier="5"/>
+    <InsertOrIgnore CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_GRASS_HILLS" Tier="3"/>
+    <InsertOrIgnore CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_PLAINS_HILLS" Tier="3"/>
+    <InsertOrIgnore CivilizationType="CIVILIZATION_SERBIA" TerrainType="TERRAIN_GRASS" Tier="5"/>
   </StartBiasTerrains>
 
   <CivilizationTraits>
@@ -98,8 +98,9 @@
     <Row RequirementId="SERBIA_REQ_CITY_HAS_CASTLE" RequirementType="REQUIREMENT_CITY_HAS_BUILDING"/>
     <Row RequirementId="SERBIA_REQ_CITY_HAS_STAR_FORT" RequirementType="REQUIREMENT_CITY_HAS_BUILDING"/>
     <Row RequirementId="SERBIA_REQ_CITY_HAS_ENCAMPMENT" RequirementType="REQUIREMENT_CITY_HAS_DISTRICT"/>
-    <Row RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK" RequirementType="REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES"/>
-    <Row RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK" RequirementType="REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES"/>
+    <Row RequirementId="SERBIA_REQ_PLAYER_HAS_SPOMENIK" RequirementType="REQUIREMENT_PLAYER_HAS_BUILDING"/>
+    <Row RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK_CC" RequirementType="REQUIREMENT_PLOT_DISTRICT_TYPE_MATCHES"/>
+    <Row RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK_CC" RequirementType="REQUIREMENT_PLOT_ADJACENT_DISTRICT_TYPE_MATCHES"/>
     <Row RequirementId="SERBIA_REQ_SPOMENIK_DEFENDING" RequirementType="REQUIREMENT_PLAYER_IS_ATTACKING" Inverse="true"/>
   </Requirements>
 
@@ -111,8 +112,9 @@
     <Row RequirementId="SERBIA_REQ_CITY_HAS_CASTLE" Name="BuildingType" Value="BUILDING_CASTLE"/>
     <Row RequirementId="SERBIA_REQ_CITY_HAS_STAR_FORT" Name="BuildingType" Value="BUILDING_STAR_FORT"/>
     <Row RequirementId="SERBIA_REQ_CITY_HAS_ENCAMPMENT" Name="DistrictType" Value="DISTRICT_ENCAMPMENT"/>
-    <Row RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK" Name="ImprovementType" Value="IMPROVEMENT_SPOMENIK"/>
-    <Row RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK" Name="ImprovementType" Value="IMPROVEMENT_SPOMENIK"/>
+    <Row RequirementId="SERBIA_REQ_PLAYER_HAS_SPOMENIK" Name="BuildingType" Value="BUILDING_SPOMENIK"/>
+    <Row RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK_CC" Name="DistrictType" Value="DISTRICT_CITY_CENTER"/>
+    <Row RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK_CC" Name="DistrictType" Value="DISTRICT_CITY_CENTER"/>
   </RequirementArguments>
 
   <RequirementSets>
@@ -122,6 +124,7 @@
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_CASTLE" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_STAR_FORT" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_ENCAMPMENT" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
+    <Row RequirementSetId="SERBIA_REQSET_PLAYER_HAS_SPOMENIK" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
     <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
     <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
   </RequirementSets>
@@ -135,9 +138,10 @@
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_CASTLE" RequirementId="SERBIA_REQ_CITY_HAS_CASTLE"/>
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_STAR_FORT" RequirementId="SERBIA_REQ_CITY_HAS_STAR_FORT"/>
     <Row RequirementSetId="SERBIA_REQSET_CITY_HAS_ENCAMPMENT" RequirementId="SERBIA_REQ_CITY_HAS_ENCAMPMENT"/>
-    <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE" RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK"/>
+    <Row RequirementSetId="SERBIA_REQSET_PLAYER_HAS_SPOMENIK" RequirementId="SERBIA_REQ_PLAYER_HAS_SPOMENIK"/>
+    <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE" RequirementId="SERBIA_REQ_PLOT_HAS_SPOMENIK_CC"/>
     <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE" RequirementId="SERBIA_REQ_SPOMENIK_DEFENDING"/>
-    <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT" RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK"/>
+    <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT" RequirementId="SERBIA_REQ_PLOT_ADJACENT_SPOMENIK_CC"/>
     <Row RequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT" RequirementId="SERBIA_REQ_SPOMENIK_DEFENDING"/>
   </RequirementSetRequirements>
 
@@ -158,8 +162,8 @@
     <Row ModifierId="SERBIA_STAR_FORT_LOYALTY" ModifierType="MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN" SubjectRequirementSetId="SERBIA_REQSET_CITY_HAS_STAR_FORT"/>
     <Row ModifierId="SERBIA_ENCAMPMENT_CULTURE" ModifierType="MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_CHANGE" SubjectRequirementSetId="SERBIA_REQSET_CITY_HAS_ENCAMPMENT"/>
     <Row ModifierId="SERBIA_ENCAMPMENT_LOYALTY" ModifierType="MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN" SubjectRequirementSetId="SERBIA_REQSET_CITY_HAS_ENCAMPMENT"/>
-    <Row ModifierId="SERBIA_SPOMENIK_DEFENSE_ON_TILE" ModifierType="MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH" SubjectRequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE"/>
-    <Row ModifierId="SERBIA_SPOMENIK_DEFENSE_ADJACENT" ModifierType="MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH" SubjectRequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT"/>
+    <Row ModifierId="SERBIA_SPOMENIK_DEFENSE_ON_TILE" ModifierType="MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH" OwnerRequirementSetId="SERBIA_REQSET_PLAYER_HAS_SPOMENIK" SubjectRequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ON_TILE"/>
+    <Row ModifierId="SERBIA_SPOMENIK_DEFENSE_ADJACENT" ModifierType="MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH" OwnerRequirementSetId="SERBIA_REQSET_PLAYER_HAS_SPOMENIK" SubjectRequirementSetId="SERBIA_REQSET_SPOMENIK_DEFENSE_ADJACENT"/>
   </Modifiers>
 
   <ModifierArguments>

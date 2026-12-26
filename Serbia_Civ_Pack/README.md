@@ -7,13 +7,10 @@ Adds **Serbia** with four leaders: **Josip Broz Tito**, **Draža Mihailović**, 
 1. Fully quit Civ 6.
 2. Copy the whole `Serbia_Civ_Pack` folder into:
    `Documents\\My Games\\Sid Meier's Civilization VI (Epic)\\Mods\\`
-3. **Install leader faces** (required):
-   - Extract **Serbia_Leader_Portraits_READY.zip** into `Serbia_Civ_Pack\\Art\\`
-   - Or double-click `tools\\INSTALL_PORTRAITS.bat` (needs Python).
-4. Enable the mod in Additional Content.
-5. Start a **new** game.
+3. Enable the mod in Additional Content.
+4. Start a **new** game.
 
-Details: `Art/PORTRAITS_README.md`
+Leader portraits, icons, and loading screens are included in `Art/`; no separate portrait archive or installer is required. Details: `Art/PORTRAITS_README.md`.
 
 ## Requirements
 Rise and Fall + Gathering Storm.

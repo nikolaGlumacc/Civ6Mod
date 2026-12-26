@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Hidden="1">
+  <GridButton ID="OpenButton" Anchor="L,T" Offset="12,150" Size="170,32"
+              String="LOC_WW2_VARIANT_OPEN" Style="MainButton"/>
+
+  <Grid ID="Panel" Anchor="C,C" Size="560,360" Texture="Parchment_Pattern"
+        StretchMode="Tile" Hidden="1" ConsumeMouse="1">
+    <Grid ID="Frame" Anchor="C,C" Offset="0,0" Size="parent-12,parent-12"
+          Texture="CompletedPopup_Frame" SliceCorner="112,120" SliceSize="2,1">
+      <Button ID="CloseButton" Texture="Controls_CloseLarge" Size="38,38"
+              Anchor="R,T" Offset="8,8"/>
+      <Label ID="TitleLabel" Anchor="C,T" Offset="0,18" Size="parent-80,34"
+             Align="Center" Style="FontFlair20" String="LOC_WW2_VARIANT_TITLE"/>
+      <Label ID="CityLabel" Anchor="C,T" Offset="0,54" Size="parent-80,24"
+             Align="Center" Style="FontNormal14" String=""/>
+
+      <Label Anchor="C,T" Offset="0,84" Size="parent-60,22" Align="Center"
+             Style="FontNormal14" String="LOC_WW2_VARIANT_UNIT_LABEL"/>
+      <PullDown ID="UnitPulldown" Anchor="C,T" Offset="0,108" Size="360,30"
+                ScrollThreshold="420" SpaceForScroll="0">
+        <ButtonData>
+          <GridButton ID="UnitButton" Size="360,30" Style="MainButton"
+                      String="LOC_WW2_VARIANT_CHOOSE_UNIT"/>
+        </ButtonData>
+        <GridData Offset="0,30" Texture="Controls_DropdownPanel" InnerPadding="3,6"
+                  SliceCorner="10,10" SliceTextureSize="22,22"/>
+        <ScrollPanelData Anchor="C,C" Vertical="1" Size="parent,parent" AutoScrollBar="1">
+          <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="O,I"/>
+        </ScrollPanelData>
+        <StackData StackGrowth="Bottom" Anchor="C,T"/>
+        <InstanceData Name="UnitEntry">
+          <GridButton ID="Button" Anchor="L,T" Size="340,28" Style="ButtonControl"/>
+        </InstanceData>
+      </PullDown>
+
+      <Label Anchor="C,T" Offset="0,148" Size="parent-60,22" Align="Center"
+             Style="FontNormal14" String="LOC_WW2_VARIANT_CLASS_LABEL"/>
+      <PullDown ID="VariantPulldown" Anchor="C,T" Offset="0,172" Size="360,30"
+                ScrollThreshold="200" SpaceForScroll="0">
+        <ButtonData>
+          <GridButton ID="VariantButton" Size="360,30" Style="MainButton"
+                      String="LOC_WW2_VARIANT_MEDIUM_NAME"/>
+        </ButtonData>
+        <GridData Offset="0,30" Texture="Controls_DropdownPanel" InnerPadding="3,6"
+                  SliceCorner="10,10" SliceTextureSize="22,22"/>
+        <ScrollPanelData Anchor="C,C" Vertical="1" Size="parent,parent" AutoScrollBar="1">
+          <ScrollBar Style="Slider_Blue" Anchor="R,C" AnchorSide="O,I"/>
+        </ScrollPanelData>
+        <StackData StackGrowth="Bottom" Anchor="C,T"/>
+        <InstanceData Name="VariantEntry">
+          <GridButton ID="Button" Anchor="L,T" Size="340,28" Style="ButtonControl"/>
+        </InstanceData>
+      </PullDown>
+
+      <Label ID="StatsLabel" Anchor="C,T" Offset="0,212" Size="parent-60,26"
+             Align="Center" Style="FontNormal14" String=""/>
+
+      <GridButton ID="ApplyButton" Anchor="C,T" Offset="-105,248" Size="190,38"
+                  String="LOC_WW2_VARIANT_APPLY" Style="MainButton"/>
+      <GridButton ID="TrainButton" Anchor="C,T" Offset="105,248" Size="190,38"
+                  String="LOC_WW2_VARIANT_TRAIN" Style="MainButton"/>
+
+      <Label ID="StatusLabel" Anchor="C,B" Offset="0,22" Size="parent-60,40"
+             Align="Center" WrapWidth="460" Style="FontNormal14" String=""/>
+    </Grid>
+  </Grid>
+</Context>

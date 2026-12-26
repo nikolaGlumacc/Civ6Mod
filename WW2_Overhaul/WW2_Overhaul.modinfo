@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="WW2_Overhaul" version="5.0">
+<Mod id="WW2_Overhaul" version="5.2">
   <Properties>
     <Name>WW2 Overhaul</Name>
-    <Teaser>WW2 Europe • Historical starts • Dynamic faction blocs</Teaser>
-    <Description>WW2 Europe scenario with historical starts, military production focus, and dynamic Axis, Allies, and Comintern blocs. Enable the Serbia Civilization Pack for its leaders.</Description>
+    <Teaser>Europe 1939 • Geographic map • Historical city starts</Teaser>
+    <Description>Single-player WW2 scenario for September 1939 with a custom 106x66 Europe map, regional city starts, WW2 rules, and Serbia Civilization Pack leader support.</Description>
     <Authors>nikolaGlumacc</Authors>
     <CompatibleVersions>1.2,2.0</CompatibleVersions>
   </Properties>
@@ -73,6 +73,13 @@
       <File>Data/WW2_SerbiaTSL.sql</File>
       <File>Data/WW2_SerbiaTSL.xml</File>
     </UpdateDatabase>
+    <UpdateDatabase id="WW2_UnitVariants">
+      <Properties>
+        <RuleSet>RULESET_WW2</RuleSet>
+        <LoadOrder>150</LoadOrder>
+      </Properties>
+      <File>Data/WW2_UnitVariants.sql</File>
+    </UpdateDatabase>
     <UpdateText id="WW2_Gameplay_Text">
       <File>Text/WW2_Text.xml</File>
       <File>Text/WW2_Production_Text.xml</File>
@@ -87,6 +94,10 @@
       <Properties><Context>InGame</Context></Properties>
       <File>UI/WW2_Subjects.xml</File>
     </AddUserInterfaces>
+    <AddUserInterfaces id="WW2_UnitVariant_UI">
+      <Properties><Context>InGame</Context></Properties>
+      <File>UI/WW2_UnitVariant.xml</File>
+    </AddUserInterfaces>
     <ReplaceUIScript id="WW2_Subjects_DeclareWar">
       <Properties>
         <LuaContext>DeclareWarPopup</LuaContext>
@@ -96,6 +107,7 @@
     <ImportFiles id="WW2_UI_Import">
       <File>UI/WW2_Subjects.lua</File>
       <File>UI/WW2_DeclareWar.lua</File>
+      <File>UI/WW2_UnitVariant.lua</File>
     </ImportFiles>
     <AddGameplayScripts id="WW2_Gameplay_Scripts">
       <File>Lua/WW2_Config.lua</File>
@@ -114,6 +126,7 @@
       <File>Lua/WW2_JoinDiplomacy.lua</File>
       <File>Lua/WW2_Cooperation.lua</File>
       <File>Lua/WW2_Debug.lua</File>
+      <File>Lua/WW2_UnitVariant.lua</File>
     </AddGameplayScripts>
   </InGameActions>
 
@@ -144,6 +157,7 @@
     <File>Data/WW2_EuropeGuide.sql</File>
     <File>Data/WW2_Cooperation.sql</File>
     <File>Data/WW2_Economy.sql</File>
+    <File>Data/WW2_UnitVariants.sql</File>
     <File>Data/WW2_SerbiaTSL.sql</File>
     <File>Data/WW2_SerbiaTSL.xml</File>
     <File>Data/WW2_EuropeMaps.sql</File>
@@ -152,6 +166,8 @@
     <File>UI/WW2_Subjects.xml</File>
     <File>UI/WW2_Subjects.lua</File>
     <File>UI/WW2_DeclareWar.lua</File>
+    <File>UI/WW2_UnitVariant.xml</File>
+    <File>UI/WW2_UnitVariant.lua</File>
     <File>Lua/WW2_Config.lua</File>
     <File>Lua/WW2_OilMaintenance.lua</File>
     <File>Lua/WW2_SupplyLines.lua</File>
@@ -168,6 +184,7 @@
     <File>Lua/WW2_JoinDiplomacy.lua</File>
     <File>Lua/WW2_Cooperation.lua</File>
     <File>Lua/WW2_Debug.lua</File>
+    <File>Lua/WW2_UnitVariant.lua</File>
     <File>Text/WW2_Text.xml</File>
     <File>Text/WW2_Production_Text.xml</File>
   </Files>

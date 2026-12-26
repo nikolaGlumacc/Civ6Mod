@@ -24,7 +24,7 @@
     <Replace Tag="LOC_TRAIT_LEADER_RALLY_OF_THE_PEOPLE_DESCRIPTION" Language="en_US"><Text>Monuments and Broadcast Towers provide +100% [ICON_Culture] Culture and +2 Loyalty. Before the Industrial Era, War Weariness is increased by 50%; from the Industrial Era onward, it is reduced by 100%. Land units gain +10 Combat Strength when attacking enemy cities or districts.[NEWLINE][NEWLINE]Unique Unit: Neva-M (replaces Mobile SAM).</Text></Replace>
 
     <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_NAME" Language="en_US"><Text>Dusan's Code</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_DESCRIPTION" Language="en_US"><Text>Conquered cities generate +2 [ICON_Culture] Culture and +2 Loyalty per turn. Capturing a city during a Golden or Heroic Age grants a Wildcard Policy slot until the end of the current era.[NEWLINE][NEWLINE]Unique Unit: Almanska Garda (replaces Knight).</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_DUSANS_CODE_DESCRIPTION" Language="en_US"><Text>Conquered cities generate +2 [ICON_Culture] Culture and +2 Loyalty per turn. Capturing a city during a Golden or Heroic Age grants 1 bonus Wildcard Policy slot until the end of the current era (once per era).[NEWLINE][NEWLINE]Unique Unit: Almanska Garda (replaces Knight).</Text></Replace>
 
     <Replace Tag="LOC_DIPLO_QUOTE_TITO" Language="en_US"><Text>Zivelo bratstvo i jedinstvo nasih naroda!</Text></Replace>
     <Replace Tag="LOC_DIPLO_QUOTE_DRAZA" Language="en_US"><Text>Za kralja i otadzbinu, sa verom u Boga!</Text></Replace>
@@ -40,8 +40,8 @@
     <Replace Tag="LOC_BUILDING_MANASTIR_NAME" Language="en_US"><Text>Manastir</Text></Replace>
     <Replace Tag="LOC_BUILDING_MANASTIR_DESCRIPTION" Language="en_US"><Text>Serbian unique building that replaces the Temple.[NEWLINE]+3 [ICON_Faith] Faith, +1 [ICON_Culture] Culture, and 1 Great Work of Relic slot. Requires a Shrine.</Text></Replace>
 
-    <Replace Tag="LOC_IMPROVEMENT_SPOMENIK_NAME" Language="en_US"><Text>Spomenik</Text></Replace>
-    <Replace Tag="LOC_IMPROVEMENT_SPOMENIK_DESCRIPTION" Language="en_US"><Text>Serbian unique improvement. Unlocked at Civil Engineering. Build on Hills or adjacent to Mountains.[NEWLINE]+2 [ICON_Culture] Culture, +1 [ICON_Faith] Faith, and +1 Appeal. Units defending on or adjacent to a Spomenik gain +3 Combat Strength. Provides [ICON_Tourism] Tourism equal to its Culture yield after researching Flight. Cannot be built adjacent to another Spomenik.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_SPOMENIK_NAME" Language="en_US"><Text>Spomenik</Text></Replace>
+    <Replace Tag="LOC_BUILDING_SPOMENIK_DESCRIPTION" Language="en_US"><Text>Serbian unique City Center building (unlocked at Civil Engineering). Not shown on the map, like a Monument or Granary.[NEWLINE]+2 [ICON_Culture] Culture, +1 [ICON_Faith] Faith, and +2 [ICON_Tourism] Tourism (doubled to +4 [ICON_Tourism] Tourism from the Atomic Era onward). Units defending on or adjacent to friendly City Centers gain +3 Combat Strength.</Text></Replace>
 
     <Replace Tag="LOC_UNIT_PARTIZANI_NAME" Language="en_US"><Text>Partizani</Text></Replace>
     <Replace Tag="LOC_UNIT_PARTIZANI_DESCRIPTION" Language="en_US"><Text>Tito's unique Infantry replacement.[NEWLINE]75 Combat Strength. +7 Combat Strength when fighting in Hills, Woods, or Rainforest. Cheaper to produce and maintain.</Text></Replace>

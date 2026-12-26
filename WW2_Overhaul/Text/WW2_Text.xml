@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
-    <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_NAME" Language="en_US"><Text>Yugoslavia</Text></Replace>
-    <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION" Language="en_US"><Text>South Slavic kingdom. Priority nation. Can join Germany or USSR while keeping its land, but cannot raise an independent army.</Text></Replace>
-    <Replace Tag="LOC_CIVILIZATION_WW2_YUGOSLAVIA_ADJECTIVE" Language="en_US"><Text>Yugoslav</Text></Replace>
-    <Replace Tag="LOC_LEADER_WW2_TITO_NAME" Language="en_US"><Text>Josip Broz Tito</Text></Replace>
-    <Replace Tag="LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_NAME" Language="en_US"><Text>Brotherhood and Unity</Text></Replace>
-    <Replace Tag="LOC_TRAIT_CIVILIZATION_WW2_YUGOSLAVIA_DESCRIPTION" Language="en_US"><Text>+15% Production toward military units while independent.</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_WW2_TITO_NAME" Language="en_US"><Text>Partisan Leader</Text></Replace>
-    <Replace Tag="LOC_TRAIT_LEADER_WW2_TITO_DESCRIPTION" Language="en_US"><Text>WW2-era leader of Yugoslavia.</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_BELGRADE" Language="en_US"><Text>Belgrade</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_ZAGREB" Language="en_US"><Text>Zagreb</Text></Replace>
     <Replace Tag="LOC_CITY_NAME_SARAJEVO" Language="en_US"><Text>Sarajevo</Text></Replace>
@@ -56,9 +48,11 @@
     <Replace Tag="LOC_POLICY_WW2_ARMY_HEAVY_NAME" Language="en_US"><Text>Heavy Army Doctrine</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_ARMY_HEAVY_DESCRIPTION" Language="en_US"><Text>+14 Combat Strength and -1 Movement for all units.</Text></Replace>
     <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_NAME" Language="en_US"><Text>Supply Depot</Text></Replace>
-    <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_DESCRIPTION" Language="en_US"><Text>City Center military logistics building. +10 healing, +4 Combat Strength, and +3 [ICON_Production] Production.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_WW2_SUPPLY_DEPOT_DESCRIPTION" Language="en_US"><Text>Regional logistics hub (9-tile supply range). Friendly land units within range gain +10 healing per turn and +4 Combat Strength. +3 [ICON_Production] Production.</Text></Replace>
     <Replace Tag="LOC_BUILDING_WW2_OIL_DEPOT_NAME" Language="en_US"><Text>Oil Depot</Text></Replace>
-    <Replace Tag="LOC_BUILDING_WW2_OIL_DEPOT_DESCRIPTION" Language="en_US"><Text>City Center fuel storage building. +1 Movement for units, +2 [ICON_Production] Production, and +2 [ICON_Gold] Gold.</Text></Replace>
+    <Replace Tag="LOC_BUILDING_WW2_OIL_DEPOT_DESCRIPTION" Language="en_US"><Text>Limit 1 per civilization. Grants +1 Movement to all units empire-wide, +2 [ICON_Production] Production, and +2 [ICON_Gold] Gold. (0 Oil still immobilizes oil units worldwide.)</Text></Replace>
+    <Replace Tag="LOC_WW2_SUPPLY_DEPOT_BUFF_NAME" Language="en_US"><Text>Supply Depot Support</Text></Replace>
+    <Replace Tag="LOC_WW2_SUPPLY_DEPOT_BUFF_DESCRIPTION" Language="en_US"><Text>+10 healing per turn and +4 Combat Strength while within 9 tiles of a Supply Depot.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_NAME" Language="en_US"><Text>Mass Mobilization Doctrine</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_DOCTRINE_LIGHT_DESCRIPTION" Language="en_US"><Text>+30% unit [ICON_Production] Production and -5 Combat Strength. Build armies fast and cheap at the cost of firepower.</Text></Replace>
     <Replace Tag="LOC_POLICY_WW2_DOCTRINE_MEDIUM_NAME" Language="en_US"><Text>Standard Army Doctrine</Text></Replace>
@@ -68,11 +62,11 @@
   </LocalizedText>
   <BaseGameText>
     <Replace Tag="LOC_RULESET_WW2_NAME" Text="WW2 Overhaul"/>
-    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Text="WWII Europe scenario with a limited historical roster, dynamic factions, production focuses, and supply lines."/>
-    <Replace Tag="LOC_WW2_START_ERA_LOCKED_DESC" Text="Industrial start."/>
+    <Replace Tag="LOC_RULESET_WW2_DESCRIPTION" Text="Single-player September 1939 Europe scenario with historical city starts, a custom geographic map, and WW2-era military rules."/>
+    <Replace Tag="LOC_WW2_START_ERA_LOCKED_DESC" Text="Modern Era start (1939 scenario)."/>
 
-    <Replace Tag="LOC_MAP_WW2_EUROPE_NAME" Text="WWII Europe"/>
-    <Replace Tag="LOC_MAP_WW2_EUROPE_DESCRIPTION" Text="An expanded European and Mediterranean WWII roster starts with pre-founded, populated cities. Countries without a playable civilization are represented by their neighbors' cities."/>
+    <Replace Tag="LOC_MAP_WW2_EUROPE_NAME" Text="WWII Europe: 1939"/>
+    <Replace Tag="LOC_MAP_WW2_EUROPE_DESCRIPTION" Text="A fixed 106 x 66 European theatre map with geographic coastlines and historical city-start regions."/>
     <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_NAME" Text="Supply Station"/>
     <Replace Tag="LOC_IMPROVEMENT_WW2_SUPPLY_STATION_DESCRIPTION" Text="Build on owned land with a Builder. Extends local supply by five tiles, or seeds a road-connected supply route in Road Network mode."/>
     <Replace Tag="LOC_WW2_SUPPLIED_FRONTLINE_NAME" Text="Supplied Frontline"/>
@@ -85,6 +79,24 @@
     <Replace Tag="LOC_WW2_SUBJECTS_INVITE" Text="Invite as Subject"/>
     <Replace Tag="LOC_WW2_SUBJECTS_LEAVE" Text="Leave Subject Status"/>
     <Replace Tag="LOC_WW2_SUBJECTS_SELECT_TARGET" Text="Choose a country first."/>
+    <Replace Tag="LOC_WW2_VARIANT_OPEN" Text="Unit Variants"/>
+    <Replace Tag="LOC_WW2_VARIANT_TITLE" Text="City Unit Doctrine"/>
+    <Replace Tag="LOC_WW2_VARIANT_UNIT_LABEL" Text="Trainable land combat unit"/>
+    <Replace Tag="LOC_WW2_VARIANT_CHOOSE_UNIT" Text="Choose a trainable unit"/>
+    <Replace Tag="LOC_WW2_VARIANT_CLASS_LABEL" Text="Training doctrine"/>
+    <Replace Tag="LOC_WW2_VARIANT_LIGHT_NAME" Text="Light"/>
+    <Replace Tag="LOC_WW2_VARIANT_LIGHT_DESC" Text="+1 Movement, -8 Combat Strength, and 25% more Production (about 20% lower cost). Applies to future units trained in this city."/>
+    <Replace Tag="LOC_WW2_VARIANT_MEDIUM_NAME" Text="Medium (Standard)"/>
+    <Replace Tag="LOC_WW2_VARIANT_MEDIUM_DESC" Text="Standard movement, Combat Strength, and Production cost. Applies to future units trained in this city."/>
+    <Replace Tag="LOC_WW2_VARIANT_HEAVY_NAME" Text="Heavy"/>
+    <Replace Tag="LOC_WW2_VARIANT_HEAVY_DESC" Text="-1 Movement, +10 Combat Strength, and 23% less Production (about 30% higher cost). Unavailable to units with 1 or fewer base Movement."/>
+    <Replace Tag="LOC_WW2_VARIANT_APPLY" Text="Apply to City"/>
+    <Replace Tag="LOC_WW2_VARIANT_TRAIN" Text="Train Now"/>
+    <Replace Tag="LOC_WW2_VARIANT_CITY" Text="City: {1}"/>
+    <Replace Tag="LOC_WW2_VARIANT_SELECTED" Text="Selected: {1}. Choose a doctrine."/>
+    <Replace Tag="LOC_WW2_VARIANT_INSTRUCTIONS" Text="Choose a unit and doctrine. Changes affect future units trained in this city only."/>
+    <Replace Tag="LOC_WW2_VARIANT_NO_CITY" Text="Select one of your cities first."/>
+    <Replace Tag="LOC_WW2_VARIANT_OPERATION_UNAVAILABLE" Text="The game operation API is unavailable."/>
 
     <Replace Tag="LOC_EUROPE_MAP_NAME" Text="Europe"/>
     <Replace Tag="LOC_EUROPE_MAP_DESCRIPTION" Text="Europe."/>
@@ -126,17 +138,31 @@
     <Replace Tag="LOC_WW2_TERR_GREECE_DESC" Text="Athens."/>
     <Replace Tag="LOC_WW2_TERR_NETHERLANDS" Text="Netherlands"/>
     <Replace Tag="LOC_WW2_TERR_NETHERLANDS_DESC" Text="Amsterdam."/>
+    <Replace Tag="LOC_WW2_TERR_BELGIUM" Text="Belgium"/>
+    <Replace Tag="LOC_WW2_TERR_BELGIUM_DESC" Text="Brussels."/>
     <Replace Tag="LOC_WW2_TERR_NORWAY" Text="Norway"/>
     <Replace Tag="LOC_WW2_TERR_NORWAY_DESC" Text="Oslo."/>
+    <Replace Tag="LOC_WW2_TERR_DENMARK" Text="Denmark"/>
+    <Replace Tag="LOC_WW2_TERR_DENMARK_DESC" Text="Copenhagen."/>
     <Replace Tag="LOC_WW2_TERR_SWEDEN" Text="Sweden"/>
     <Replace Tag="LOC_WW2_TERR_SWEDEN_DESC" Text="Stockholm."/>
+    <Replace Tag="LOC_WW2_TERR_FINLAND" Text="Finland"/>
+    <Replace Tag="LOC_WW2_TERR_FINLAND_DESC" Text="Helsinki."/>
     <Replace Tag="LOC_WW2_TERR_PORTUGAL" Text="Portugal"/>
     <Replace Tag="LOC_WW2_TERR_PORTUGAL_DESC" Text="Lisbon."/>
     <Replace Tag="LOC_WW2_TERR_EGYPT" Text="Egypt"/>
-    <Replace Tag="LOC_WW2_TERR_EGYPT_DESC" Text="Cairo."/>
+    <Replace Tag="LOC_WW2_TERR_EGYPT_DESC" Text="Cairo and Alexandria."/>
     <Replace Tag="LOC_WW2_TERR_TURKEY" Text="Turkey"/>
     <Replace Tag="LOC_WW2_TERR_TURKEY_DESC" Text="Ankara, Istanbul, and the Anatolian region."/>
-    <Replace Tag="LOC_WW2_TERR_BYZANTIUM" Text="Byzantium"/>
-    <Replace Tag="LOC_WW2_TERR_BYZANTIUM_DESC" Text="Constantinople and the eastern Mediterranean."/>
+    <Replace Tag="LOC_WW2_TERR_CZECHOSLOVAKIA" Text="Czechoslovakia"/>
+    <Replace Tag="LOC_WW2_TERR_CZECHOSLOVAKIA_DESC" Text="Prague, Brno, and Bratislava."/>
+    <Replace Tag="LOC_WW2_TERR_ROMANIA" Text="Romania"/>
+    <Replace Tag="LOC_WW2_TERR_ROMANIA_DESC" Text="Bucharest."/>
+    <Replace Tag="LOC_WW2_TERR_BULGARIA" Text="Bulgaria"/>
+    <Replace Tag="LOC_WW2_TERR_BULGARIA_DESC" Text="Sofia."/>
+    <Replace Tag="LOC_WW2_TERR_ALBANIA" Text="Albania"/>
+    <Replace Tag="LOC_WW2_TERR_ALBANIA_DESC" Text="Tirana."/>
+    <Replace Tag="LOC_WW2_TERR_PERSIA" Text="Persia"/>
+    <Replace Tag="LOC_WW2_TERR_PERSIA_DESC" Text="Tehran."/>
   </BaseGameText>
 </GameData>

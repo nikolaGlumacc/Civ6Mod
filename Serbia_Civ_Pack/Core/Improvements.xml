@@ -1,50 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Spomenik has been moved to Core/Buildings.xml as BUILDING_SPOMENIK (City Center building,
+     invisible on the map just like Monument, Temple, and Granary). -->
 <GameData>
-  <Types>
-    <Row Type="IMPROVEMENT_SPOMENIK" Kind="KIND_IMPROVEMENT"/>
-  </Types>
-
-  <Improvements>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK"
-         Name="LOC_IMPROVEMENT_SPOMENIK_NAME"
-         Description="LOC_IMPROVEMENT_SPOMENIK_DESCRIPTION"
-         Icon="ICON_IMPROVEMENT_SPOMENIK"
-         PlunderType="PLUNDER_CULTURE"
-         PlunderAmount="25"
-         Buildable="true"
-         PrereqCivic="CIVIC_CIVIL_ENGINEERING"
-         TraitType="TRAIT_CIVILIZATION_SERBIA"
-         TilesRequired="1"
-         SameAdjacentValid="false"
-         Appeal="1"/>
-  </Improvements>
-
-  <Improvement_ValidTerrains>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_GRASS_HILLS"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_PLAINS_HILLS"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_DESERT_HILLS"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_TUNDRA_HILLS"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_SNOW_HILLS"/>
-  </Improvement_ValidTerrains>
-
-  <Improvement_ValidAdjacentTerrains>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_GRASS_MOUNTAIN"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_PLAINS_MOUNTAIN"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_DESERT_MOUNTAIN"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_TUNDRA_MOUNTAIN"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TerrainType="TERRAIN_SNOW_MOUNTAIN"/>
-  </Improvement_ValidAdjacentTerrains>
-
-  <Improvement_ValidBuildUnits>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" UnitType="UNIT_BUILDER"/>
-  </Improvement_ValidBuildUnits>
-
-  <Improvement_YieldChanges>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" YieldType="YIELD_CULTURE" YieldChange="2"/>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" YieldType="YIELD_FAITH" YieldChange="1"/>
-  </Improvement_YieldChanges>
-
-  <Improvement_Tourism>
-    <Row ImprovementType="IMPROVEMENT_SPOMENIK" TourismSource="TOURISMSOURCE_CULTURE" PrereqTech="TECH_FLIGHT" ScalingFactor="100"/>
-  </Improvement_Tourism>
 </GameData>

@@ -114,6 +114,12 @@ local function GrantGoldenAgeWildcardSlot(playerID, player)
     return
   end
 
+  -- Cap to 1 bonus Wildcard slot per era (does not stack endlessly on multi-city conquests)
+  local eraProp = "SERBIA_DUSAN_GA_SLOT_" .. era.EraType
+  if player:GetProperty(eraProp) == 1 then
+    return
+  end
+
   local modifierID = "DUSAN_GOLDEN_AGE_SLOT_" .. era.EraType
   if not GameInfo.Modifiers[modifierID] then
     print(string.format("[Serbia] Missing wildcard-slot modifier %s.", modifierID))
@@ -121,6 +127,8 @@ local function GrantGoldenAgeWildcardSlot(playerID, player)
   end
 
   player:AttachModifierByID(modifierID)
+  player:SetProperty(eraProp, 1)
+  print(string.format("[Serbia] Granted Dusan bonus Wildcard slot for %s (P%d).", era.EraType, playerID))
 end
 
 local function OnCityConquered(capturerID, ownerID, cityID)

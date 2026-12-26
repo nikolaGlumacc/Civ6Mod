@@ -1,15 +1,12 @@
-WW2 Overhaul map (Epic Games)
-=============================
+WW2 Overhaul map
+================
 
-The Europe map is INSIDE this mod:
+The scenario includes its own fixed 106x66 Europe map in:
   WW2_Overhaul/Maps/WW2_Europe.lua
 
-No Steam Workshop download needed.
-Ruleset locks MAP_SCRIPT to WW2_Europe.lua and MAP_SIZE to HUGE (106x66).
+The coastline mask is derived from Natural Earth 1:10m land polygons and the
+city coordinates from Natural Earth populated places. Natural Earth data is
+public domain. The map is original and does not bundle or copy another Workshop
+map. No separate map download is required.
 
-Why not the Workshop "TSL Huge Europe"?
-  That map belongs to another author. It cannot be legally copied into this repo.
-  This file is an original embedded map for offline / Epic installs.
-
-Also available in-game without mods: Firaxis "Europe" / "True Start Location Europe"
-(Rise & Fall) — smaller standard size, European leaders only.
+Use the WW2 Overhaul ruleset and the "WWII Europe: 1939" map in Advanced Setup.

@@ -1,8 +1,10 @@
--- 1930 interwar start: gold flood so army never bankrupts you
+-- September 1939 scenario start.
 if GameConfiguration.GetValue("RULESET") ~= "RULESET_WW2" then return end
 
 local ALREADY_RAN = false
 local STARTER_ARMY_PROPERTY = "WW2_STARTER_ARMY_GRANTED"
+local ECONOMY_PROPERTY = "WW2_STARTING_ECONOMY_APPLIED"
+local STARTING_GOLD = 500
 
 local TECHS_EXTRA = {
   "TECH_STEAM_POWER", "TECH_SANITATION", "TECH_ECONOMICS", "TECH_RIFLING",
@@ -45,18 +47,41 @@ local function IsSerbianPlayer(player)
 
   return civilizationType == "CIVILIZATION_SERBIA"
     or civilizationType == "CIVILIZATION_STR_SERBIA"
-    or civilizationType == "CIVILIZATION_WW2_YUGOSLAVIA"
 end
 
 local function GetStarterArmy(player)
-  local isSerbian = IsSerbianPlayer(player)
-  local infantryType = isSerbian and GameInfo.Units["UNIT_PARTIZANI"] and "UNIT_PARTIZANI" or "UNIT_INFANTRY"
   local army = {}
   for _, entry in ipairs(STARTER_ARMY) do
     table.insert(army, {
-      unit = entry.unit == "UNIT_INFANTRY" and infantryType or entry.unit,
+      unit = entry.unit,
       count = entry.count,
     })
+  end
+
+  if not IsSerbianPlayer(player) then return army end
+  local config = PlayerConfigurations[player:GetID()]
+  local leaderType = config and config:GetLeaderTypeName()
+  local uniqueUnitByLeader = {
+    LEADER_TITO = "UNIT_PARTIZANI",
+    LEADER_DRAZA = "UNIT_CHETNIK",
+    LEADER_MILOSEVIC = "UNIT_NEVA_M",
+    LEADER_DUSAN = "UNIT_ALEMANNIC_GUARD",
+  }
+  local uniqueUnit = leaderType and uniqueUnitByLeader[leaderType]
+  if not uniqueUnit or not GameInfo.Units[uniqueUnit] then return army end
+
+  if leaderType == "LEADER_TITO" then
+    for _, entry in ipairs(army) do
+      if entry.unit == "UNIT_INFANTRY" then entry.unit = uniqueUnit end
+    end
+  else
+    for _, entry in ipairs(army) do
+      if entry.unit == "UNIT_INFANTRY" then
+        entry.count = entry.count - 1
+        break
+      end
+    end
+    table.insert(army, { unit = uniqueUnit, count = 1 })
   end
   return army
 end
@@ -104,18 +129,33 @@ local function DismissStartingResearchNotifications(playerID)
 end
 
 local function ForceGold(player)
-  if not player then return end
-  pcall(function()
-    local tre = player:GetTreasury()
-    if tre then
-      local bal = tre:GetGoldBalance() or 0
-      if bal < 2500 then tre:ChangeGoldBalance(2500 - bal) end
-    end
-  end)
-  pcall(function() player:AttachModifierByID("WW2_START_GOLD_PER_TURN") end)
-  pcall(function() player:AttachModifierByID("WW2_CITY_GOLD") end)
-  pcall(function() player:AttachModifierByID("WW2_INDUSTRIAL_REVOLUTION") end)
-  pcall(function() player:AttachModifierByID("WW2_UNIT_MAINTENANCE_DISCOUNT") end)
+  if not player or not player:IsAlive() then return end
+  if player:GetProperty(ECONOMY_PROPERTY) == 1 then return end
+
+  local treasury = player:GetTreasury()
+  if not treasury then
+    print(string.format("[WW2] Treasury unavailable for P%d; starting economy not applied.", player:GetID()))
+    return
+  end
+
+  local balance = treasury:GetGoldBalance()
+  if balance == nil then
+    print(string.format("[WW2] Gold balance unavailable for P%d; starting economy not applied.", player:GetID()))
+    return
+  end
+  if balance < STARTING_GOLD then
+    treasury:ChangeGoldBalance(STARTING_GOLD - balance)
+  end
+
+  if not player.AttachModifierByID then
+    print(string.format("[WW2] Modifier API unavailable for P%d; starting income not applied.", player:GetID()))
+    return
+  end
+
+  player:AttachModifierByID("WW2_START_GOLD_PER_TURN")
+  player:AttachModifierByID("WW2_CITY_GOLD")
+  player:AttachModifierByID("WW2_UNIT_MAINTENANCE_DISCOUNT")
+  player:SetProperty(ECONOMY_PROPERTY, 1)
 end
 
 local function CountUnitType(player, unitType)
@@ -254,7 +294,7 @@ local function OnStart()
       GiveStarterArmy(p)
     end
   end
-  print("[WW2] 1930 start: gold + techs")
+  print("[WW2] September 1939 scenario start initialized.")
 end
 
 Events.LoadScreenClose.Add(OnStart)
@@ -264,15 +304,6 @@ local function OnPlayerTurn(playerID, isFirst)
   if not p or not p:IsMajor() or not p:IsAlive() then return end
   if isFirst then DismissStartingResearchNotifications(playerID) end
   if p:GetProperty(STARTER_ARMY_PROPERTY) ~= 1 then GiveStarterArmy(p) end
-  if not isFirst then return end
-  pcall(function()
-    local tre = p:GetTreasury()
-    if tre then
-      tre:ChangeGoldBalance(120)
-      local bal = tre:GetGoldBalance() or 0
-      if bal < 200 then tre:ChangeGoldBalance(500 - bal) end
-    end
-  end)
 end
 Events.PlayerTurnActivated.Add(OnPlayerTurn)
 
@@ -291,4 +322,4 @@ if Events.GameCoreEventPublishComplete then
   Events.GameCoreEventPublishComplete.Add(later)
 end
 
-print("[WW2] Start — 2500 gold, +120/turn bailout, 50% unit maint discount")
+print("[WW2] Start — balanced income, 25% unit maintenance discount")

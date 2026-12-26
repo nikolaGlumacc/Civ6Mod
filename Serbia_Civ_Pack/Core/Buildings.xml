@@ -2,6 +2,7 @@
 <GameData>
   <Types>
     <Row Type="BUILDING_MANASTIR" Kind="KIND_BUILDING"/>
+    <Row Type="BUILDING_SPOMENIK" Kind="KIND_BUILDING"/>
   </Types>
 
   <Buildings>
@@ -16,11 +17,25 @@
          CitizenSlots="1"
          AdvisorType="ADVISOR_RELIGIOUS"
          TraitType="TRAIT_CIVILIZATION_SERBIA"/>
+
+    <!-- Spomenik: City Center memorial building (invisible on the map like Monument/Granary/Temple) -->
+    <Row BuildingType="BUILDING_SPOMENIK"
+         Name="LOC_BUILDING_SPOMENIK_NAME"
+         Description="LOC_BUILDING_SPOMENIK_DESCRIPTION"
+         PrereqDistrict="DISTRICT_CITY_CENTER"
+         PrereqCivic="CIVIC_CIVIL_ENGINEERING"
+         PurchaseYield="YIELD_GOLD"
+         Cost="160"
+         Maintenance="1"
+         AdvisorType="ADVISOR_CULTURE"
+         TraitType="TRAIT_CIVILIZATION_SERBIA"/>
   </Buildings>
 
   <Building_YieldChanges>
     <Row BuildingType="BUILDING_MANASTIR" YieldType="YIELD_FAITH" YieldChange="3"/>
     <Row BuildingType="BUILDING_MANASTIR" YieldType="YIELD_CULTURE" YieldChange="1"/>
+    <Row BuildingType="BUILDING_SPOMENIK" YieldType="YIELD_CULTURE" YieldChange="2"/>
+    <Row BuildingType="BUILDING_SPOMENIK" YieldType="YIELD_FAITH" YieldChange="1"/>
   </Building_YieldChanges>
 
   <Building_GreatWorks>
@@ -34,4 +49,45 @@
   <BuildingPrereqs>
     <Row Building="BUILDING_MANASTIR" PrereqBuilding="BUILDING_SHRINE"/>
   </BuildingPrereqs>
+
+  <!-- Spomenik Tourism: +2 Tourism base, doubled (+2 more = +4 total) from Atomic Era onward -->
+  <Requirements>
+    <Row RequirementId="SERBIA_REQ_DISTRICT_IS_CITY_CENTER" RequirementType="REQUIREMENT_PLOT_DISTRICT_TYPE_MATCHES"/>
+    <Row RequirementId="SERBIA_REQ_ATOMIC_ERA" RequirementType="REQUIREMENT_PLAYER_ERA_AT_LEAST"/>
+  </Requirements>
+
+  <RequirementArguments>
+    <Row RequirementId="SERBIA_REQ_DISTRICT_IS_CITY_CENTER" Name="DistrictType" Value="DISTRICT_CITY_CENTER"/>
+    <Row RequirementId="SERBIA_REQ_ATOMIC_ERA" Name="EraType" Value="ERA_ATOMIC"/>
+  </RequirementArguments>
+
+  <RequirementSets>
+    <Row RequirementSetId="SERBIA_REQSET_DISTRICT_IS_CITY_CENTER" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
+    <Row RequirementSetId="SERBIA_REQSET_ATOMIC_ERA" RequirementSetType="REQUIREMENTSET_TEST_ALL"/>
+  </RequirementSets>
+
+  <RequirementSetRequirements>
+    <Row RequirementSetId="SERBIA_REQSET_DISTRICT_IS_CITY_CENTER" RequirementId="SERBIA_REQ_DISTRICT_IS_CITY_CENTER"/>
+    <Row RequirementSetId="SERBIA_REQSET_ATOMIC_ERA" RequirementId="SERBIA_REQ_ATOMIC_ERA"/>
+  </RequirementSetRequirements>
+
+  <Modifiers>
+    <Row ModifierId="SPOMENIK_TOURISM_BASE"
+         ModifierType="MODIFIER_CITY_DISTRICTS_ADJUST_TOURISM_CHANGE"
+         SubjectRequirementSetId="SERBIA_REQSET_DISTRICT_IS_CITY_CENTER"/>
+    <Row ModifierId="SPOMENIK_TOURISM_ATOMIC"
+         ModifierType="MODIFIER_CITY_DISTRICTS_ADJUST_TOURISM_CHANGE"
+         OwnerRequirementSetId="SERBIA_REQSET_ATOMIC_ERA"
+         SubjectRequirementSetId="SERBIA_REQSET_DISTRICT_IS_CITY_CENTER"/>
+  </Modifiers>
+
+  <ModifierArguments>
+    <Row ModifierId="SPOMENIK_TOURISM_BASE" Name="Amount" Value="2"/>
+    <Row ModifierId="SPOMENIK_TOURISM_ATOMIC" Name="Amount" Value="2"/>
+  </ModifierArguments>
+
+  <BuildingModifiers>
+    <Row BuildingType="BUILDING_SPOMENIK" ModifierId="SPOMENIK_TOURISM_BASE"/>
+    <Row BuildingType="BUILDING_SPOMENIK" ModifierId="SPOMENIK_TOURISM_ATOMIC"/>
+  </BuildingModifiers>
 </GameData>

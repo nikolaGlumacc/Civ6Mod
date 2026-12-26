@@ -1,157 +1,145 @@
--- European and eastern Mediterranean starts for large YnAMP Europe maps.
+-- Historical city starts normalized to the embedded September 1939 Europe map.
 -- Unrepresented countries are represented by cities assigned to nearby civs.
+-- City coordinates are based on Natural Earth populated places and normalized to -16..58E, 30..72N.
 
 if GameConfiguration.GetValue("RULESET") ~= "RULESET_WW2" then return end
 
 local RAN = false
 
--- {name, rx, ry, starting population}; coordinates are normalized map fractions.
+-- {name, rx, ry, starting population}; coordinates use the included map's -16..58E, 30..72N extent.
 local TERRITORY_CITIES = {
   TERRITORY_BRITAIN = {
-    {"London", 0.25, 0.62, 8}, {"Birmingham", 0.24, 0.66, 5}, {"Manchester", 0.23, 0.70, 5},
-    {"Liverpool", 0.21, 0.66, 4}, {"Cardiff", 0.22, 0.61, 3}, {"Belfast", 0.19, 0.68, 3},
+    {"London", 0.2146, 0.5120, 8}, {"Birmingham", 0.1902, 0.5352, 5}, {"Manchester", 0.1858, 0.5596, 5},
+    {"Liverpool", 0.1768, 0.5576, 4}, {"Cardiff", 0.1726, 0.5119, 3}, {"Belfast", 0.1357, 0.5857, 3},
   },
   TERRITORY_FRANCE = {
-    {"Paris", 0.32, 0.54, 8}, {"Lille", 0.34, 0.59, 4}, {"Rouen", 0.29, 0.56, 4},
-    {"Caen", 0.28, 0.52, 3}, {"Brest", 0.25, 0.49, 3}, {"Bordeaux", 0.29, 0.44, 4},
+    {"Paris", 0.2477, 0.4493, 8}, {"Lille", 0.2578, 0.4917, 4}, {"Rouen", 0.2308, 0.4626, 4},
+    {"Caen", 0.2115, 0.4568, 3}, {"Brest", 0.1555, 0.4379, 3}, {"Bordeaux", 0.2081, 0.3536, 4},
   },
   TERRITORY_GERMANY = {
-    {"Berlin", 0.49, 0.57, 8}, {"Hamburg", 0.46, 0.62, 5}, {"Munich", 0.47, 0.47, 5},
-    {"Cologne", 0.41, 0.54, 4}, {"Frankfurt", 0.44, 0.52, 4}, {"Vienna", 0.51, 0.47, 5},
-    {"Prague", 0.47, 0.53, 4}, {"Bratislava", 0.52, 0.49, 3}, {"Luxembourg", 0.40, 0.52, 2},
+    {"Berlin", 0.3973, 0.5363, 8}, {"Hamburg", 0.3513, 0.5608, 5}, {"Munich", 0.3726, 0.4317, 5},
+    {"Cologne", 0.3101, 0.4984, 4}, {"Frankfurt", 0.3334, 0.4786, 4}, {"Luxembourg", 0.2991, 0.4669, 2},
   },
   TERRITORY_ITALY = {
-    {"Rome", 0.44, 0.31, 7}, {"Milan", 0.44, 0.45, 5}, {"Naples", 0.46, 0.25, 4},
-    {"Venice", 0.46, 0.44, 4}, {"Turin", 0.41, 0.44, 4}, {"Bologna", 0.45, 0.39, 3},
+    {"Rome", 0.3849, 0.2833, 7}, {"Milan", 0.3406, 0.3684, 5}, {"Naples", 0.4087, 0.2581, 4},
+    {"Venice", 0.3829, 0.3676, 4}, {"Turin", 0.3198, 0.3589, 4}, {"Bologna", 0.3695, 0.3452, 3},
   },
   TERRITORY_SPAIN = {
-    {"Madrid", 0.20, 0.35, 7}, {"Barcelona", 0.27, 0.39, 5}, {"Seville", 0.17, 0.29, 4},
-    {"Valencia", 0.23, 0.33, 4}, {"Bilbao", 0.23, 0.43, 3}, {"Zaragoza", 0.24, 0.38, 3},
+    {"Madrid", 0.1664, 0.2477, 7}, {"Barcelona", 0.2457, 0.2711, 5}, {"Seville", 0.1354, 0.1763, 4},
+    {"Valencia", 0.2108, 0.2259, 4}, {"Bilbao", 0.1766, 0.3155, 3}, {"Zaragoza", 0.2042, 0.2774, 3},
   },
   TERRITORY_PORTUGAL = {
-    {"Lisbon", 0.12, 0.31, 6}, {"Porto", 0.13, 0.39, 4}, {"Coimbra", 0.12, 0.35, 3},
+    {"Lisbon", 0.0926, 0.2077, 6}, {"Porto", 0.0997, 0.2655, 4}, {"Coimbra", 0.1025, 0.2429, 3},
   },
   TERRITORY_POLAND = {
-    {"Warsaw", 0.58, 0.55, 7}, {"Krakow", 0.56, 0.49, 4}, {"Gdansk", 0.57, 0.63, 4},
-    {"Lodz", 0.56, 0.54, 3}, {"Poznan", 0.54, 0.57, 3}, {"Lublin", 0.62, 0.52, 3},
+    {"Warsaw", 0.5000, 0.5298, 7}, {"Krakow", 0.4859, 0.4777, 4}, {"Gdansk", 0.4681, 0.5800, 4},
+    {"Lodz", 0.4790, 0.5185, 3}, {"Poznan", 0.4446, 0.5335, 3}, {"Lublin", 0.5213, 0.5060, 3},
   },
   TERRITORY_HUNGARY = {
-    {"Budapest", 0.54, 0.45, 6}, {"Debrecen", 0.58, 0.45, 3}, {"Cluj", 0.57, 0.42, 3},
-    {"Timisoara", 0.53, 0.43, 3}, {"Bucharest", 0.61, 0.39, 5},
+    {"Budapest", 0.4741, 0.4167, 6}, {"Debrecen", 0.5085, 0.4174, 3},
+    {"Pecs", 0.4626, 0.3826, 3}, {"Szeged", 0.4885, 0.3869, 3},
   },
   TERRITORY_SERBIA = {
-    {"Belgrade", 0.55, 0.41, 7}, {"Novi Sad", 0.54, 0.45, 4}, {"Nis", 0.57, 0.37, 3},
-    {"Pristina", 0.58, 0.34, 3}, {"Skopje", 0.56, 0.32, 4}, {"Podgorica", 0.53, 0.33, 3},
-    {"Shkoder", 0.55, 0.30, 2},
+    {"Belgrade", 0.4928, 0.3529, 7}, {"Novi Sad", 0.4845, 0.3631, 4}, {"Nis", 0.5122, 0.3174, 3},
+    {"Pristina", 0.5022, 0.3016, 3}, {"Skopje", 0.5059, 0.2857, 4}, {"Podgorica", 0.4766, 0.2968, 3},
   },
   TERRITORY_YUGOSLAVIA = {
-    {"Belgrade", 0.55, 0.41, 7}, {"Zagreb", 0.50, 0.42, 5}, {"Sarajevo", 0.53, 0.39, 4},
-    {"Ljubljana", 0.48, 0.44, 3}, {"Split", 0.50, 0.36, 3}, {"Dubrovnik", 0.53, 0.35, 2},
+    {"Belgrade", 0.4928, 0.3529, 7}, {"Zagreb", 0.4324, 0.3762, 5}, {"Sarajevo", 0.4646, 0.3298, 4},
+    {"Ljubljana", 0.4124, 0.3823, 3}, {"Split", 0.4388, 0.3219, 3}, {"Dubrovnik", 0.4607, 0.3015, 2},
   },
   TERRITORY_GREECE = {
-    {"Athens", 0.62, 0.23, 7}, {"Thessaloniki", 0.60, 0.29, 4}, {"Patras", 0.60, 0.20, 3},
-    {"Ioannina", 0.58, 0.26, 3}, {"Tirana", 0.57, 0.30, 3}, {"Sofia", 0.62, 0.32, 4},
-    {"Heraklion", 0.64, 0.17, 3},
+    {"Athens", 0.5369, 0.1901, 7}, {"Thessaloniki", 0.5254, 0.2547, 4}, {"Patras", 0.5099, 0.1963, 3},
+    {"Ioannina", 0.4980, 0.2302, 3}, {"Heraklion", 0.5559, 0.1271, 3},
   },
   TERRITORY_GAUL = {
-    {"Lyon", 0.38, 0.48, 6}, {"Marseille", 0.40, 0.40, 4}, {"Dijon", 0.39, 0.53, 3},
-    {"Grenoble", 0.40, 0.45, 3}, {"Toulouse", 0.34, 0.41, 4},
+    {"Lyon", 0.2815, 0.3755, 6}, {"Marseille", 0.2888, 0.3165, 4}, {"Dijon", 0.2842, 0.4126, 3},
+    {"Grenoble", 0.2935, 0.3614, 3}, {"Toulouse", 0.2358, 0.3243, 4},
   },
   TERRITORY_RUSSIA = {
-    {"Moscow", 0.84, 0.57, 8}, {"Leningrad", 0.75, 0.69, 6}, {"Minsk", 0.64, 0.56, 4},
-    {"Riga", 0.64, 0.67, 3}, {"Tallinn", 0.66, 0.71, 3}, {"Vilnius", 0.62, 0.61, 3},
-    {"Helsinki", 0.68, 0.74, 4}, {"Smolensk", 0.76, 0.57, 3}, {"Stalingrad", 0.79, 0.45, 4},
+    {"Moscow", 0.7245, 0.6132, 8}, {"Leningrad", 0.6261, 0.7127, 6}, {"Minsk", 0.5887, 0.5691, 4},
+    {"Riga", 0.5419, 0.6417, 3}, {"Tallinn", 0.5504, 0.7008, 3}, {"Vilnius", 0.5583, 0.5877, 3},
+    {"Smolensk", 0.6493, 0.5901, 3}, {"Stalingrad", 0.8176, 0.4454, 4},
   },
   TERRITORY_SCYTHIA = {
-    {"Kyiv", 0.69, 0.50, 6}, {"Odessa", 0.70, 0.44, 4}, {"Kharkiv", 0.74, 0.51, 4},
-    {"Sevastopol", 0.72, 0.42, 3}, {"Dnipro", 0.72, 0.47, 3}, {"Donetsk", 0.76, 0.46, 3},
+    {"Kyiv", 0.6287, 0.4869, 6}, {"Odessa", 0.6312, 0.3927, 4}, {"Kharkiv", 0.7061, 0.4762, 4},
+    {"Sevastopol", 0.6693, 0.3480, 3}, {"Dnipro", 0.6892, 0.4400, 3}, {"Donetsk", 0.7274, 0.4286, 3},
   },
   TERRITORY_NETHERLANDS = {
-    {"Amsterdam", 0.39, 0.60, 6}, {"Rotterdam", 0.38, 0.57, 4}, {"Utrecht", 0.40, 0.59, 3},
-    {"Brussels", 0.37, 0.54, 4}, {"Antwerp", 0.37, 0.57, 3}, {"Ghent", 0.36, 0.56, 3},
+    {"Amsterdam", 0.2826, 0.5322, 6}, {"Rotterdam", 0.2767, 0.5220, 4}, {"Utrecht", 0.2854, 0.5262, 3},
   },
   TERRITORY_BELGIUM = {
-    {"Brussels", 0.37, 0.54, 5}, {"Antwerp", 0.37, 0.57, 3}, {"Ghent", 0.36, 0.56, 3},
-    {"Liege", 0.39, 0.54, 3},
+    {"Brussels", 0.2747, 0.4961, 5}, {"Antwerp", 0.2757, 0.5052, 3}, {"Ghent", 0.2665, 0.5013, 3},
+    {"Liege", 0.2916, 0.4912, 3},
   },
   TERRITORY_NORWAY = {
-    {"Oslo", 0.42, 0.82, 6}, {"Bergen", 0.40, 0.82, 3}, {"Trondheim", 0.42, 0.87, 3},
-    {"Tromso", 0.45, 0.93, 2},
+    {"Oslo", 0.3615, 0.7123, 6}, {"Bergen", 0.2882, 0.7236, 3}, {"Trondheim", 0.3570, 0.7956, 3},
+    {"Tromso", 0.4729, 0.9437, 2},
   },
   TERRITORY_SWEDEN = {
-    {"Stockholm", 0.51, 0.79, 7}, {"Goteborg", 0.46, 0.73, 4}, {"Malmo", 0.48, 0.68, 3},
-    {"Uppsala", 0.52, 0.82, 3}, {"Copenhagen", 0.45, 0.66, 4},
+    {"Stockholm", 0.4607, 0.6989, 7}, {"Goteborg", 0.3784, 0.6607, 4}, {"Malmo", 0.3923, 0.6091, 3},
+    {"Uppsala", 0.4546, 0.7110, 3},
   },
   TERRITORY_SCOTLAND = {
-    {"Edinburgh", 0.24, 0.76, 5}, {"Glasgow", 0.22, 0.73, 5}, {"Aberdeen", 0.26, 0.79, 3},
-    {"Inverness", 0.24, 0.84, 2},
+    {"Edinburgh", 0.1727, 0.6178, 5}, {"Glasgow", 0.1587, 0.6161, 5}, {"Aberdeen", 0.1881, 0.6469, 3},
+    {"Inverness", 0.1590, 0.6540, 2},
   },
   TERRITORY_FINLAND = {
-    {"Helsinki", 0.68, 0.74, 5}, {"Turku", 0.65, 0.73, 3}, {"Tampere", 0.67, 0.77, 3},
-    {"Oulu", 0.68, 0.84, 2},
+    {"Helsinki", 0.5531, 0.7185, 5}, {"Turku", 0.5170, 0.7251, 3}, {"Tampere", 0.5372, 0.7500, 3},
+    {"Oulu", 0.5604, 0.8333, 2},
   },
   TERRITORY_DENMARK = {
-    {"Copenhagen", 0.45, 0.66, 5}, {"Aarhus", 0.43, 0.67, 3}, {"Odense", 0.44, 0.64, 2},
+    {"Copenhagen", 0.3861, 0.6113, 5}, {"Aarhus", 0.3542, 0.6228, 3}, {"Odense", 0.3565, 0.6048, 2},
   },
   TERRITORY_TURKEY = {
-    {"Ankara", 0.75, 0.35, 6}, {"Istanbul", 0.69, 0.36, 7}, {"Izmir", 0.67, 0.33, 4},
-    {"Adana", 0.75, 0.29, 3}, {"Trabzon", 0.80, 0.37, 3}, {"Bursa", 0.70, 0.33, 3},
+    {"Ankara", 0.6603, 0.2364, 6}, {"Istanbul", 0.6082, 0.2645, 7}, {"Izmir", 0.5831, 0.2009, 4},
+    {"Adana", 0.6935, 0.1666, 3}, {"Trabzon", 0.7530, 0.2614, 3}, {"Bursa", 0.6090, 0.2429, 3},
   },
   TERRITORY_BYZANTIUM = {
-    {"Constantinople", 0.68, 0.36, 7}, {"Edirne", 0.66, 0.38, 3}, {"Thessaloniki", 0.63, 0.30, 4},
-    {"Nicaea", 0.70, 0.35, 3}, {"Smyrna", 0.67, 0.32, 4},
+    {"Constantinople", 0.6078, 0.2621, 7}, {"Edirne", 0.5753, 0.2779, 3}, {"Thessaloniki", 0.5254, 0.2547, 4},
+    {"Nicaea", 0.6178, 0.2483, 3}, {"Smyrna", 0.5830, 0.2006, 4},
   },
   TERRITORY_MACEDON = {
-    {"Skopje", 0.59, 0.32, 5}, {"Ohrid", 0.57, 0.29, 3}, {"Bitola", 0.59, 0.28, 3},
+    {"Skopje", 0.5059, 0.2857, 5}, {"Ohrid", 0.4973, 0.2648, 3}, {"Bitola", 0.5046, 0.2628, 3},
   },
   TERRITORY_ROMANIA = {
-    {"Bucharest", 0.61, 0.39, 6}, {"Iasi", 0.65, 0.43, 3}, {"Cluj", 0.57, 0.42, 3},
-    {"Timisoara", 0.53, 0.43, 3}, {"Constanta", 0.66, 0.38, 3},
+    {"Bucharest", 0.5689, 0.3437, 6}, {"Iasi", 0.5889, 0.4088, 3}, {"Cluj", 0.5350, 0.3993, 3},
+    {"Timisoara", 0.5030, 0.3752, 3}, {"Constanta", 0.6028, 0.3382, 3},
   },
   TERRITORY_BULGARIA = {
-    {"Sofia", 0.62, 0.32, 5}, {"Plovdiv", 0.63, 0.29, 3}, {"Varna", 0.67, 0.32, 3},
-    {"Burgas", 0.66, 0.29, 3},
+    {"Sofia", 0.5313, 0.3020, 5}, {"Plovdiv", 0.5507, 0.2894, 3}, {"Varna", 0.5932, 0.3147, 3},
+    {"Burgas", 0.5875, 0.2980, 3},
   },
   TERRITORY_ALBANIA = {
-    {"Tirana", 0.57, 0.30, 4}, {"Durres", 0.56, 0.30, 2}, {"Vlore", 0.55, 0.28, 2},
+    {"Tirana", 0.4840, 0.2697, 4}, {"Durres", 0.4790, 0.2695, 2}, {"Vlore", 0.4797, 0.2495, 2},
   },
   TERRITORY_AUSTRIA = {
-    {"Vienna", 0.51, 0.47, 6}, {"Salzburg", 0.48, 0.46, 3}, {"Graz", 0.52, 0.44, 3},
-    {"Innsbruck", 0.46, 0.45, 2},
+    {"Vienna", 0.4374, 0.4334, 6}, {"Salzburg", 0.3924, 0.4241, 3}, {"Graz", 0.4245, 0.4066, 3},
+    {"Innsbruck", 0.3704, 0.4114, 2},
   },
   TERRITORY_CZECHOSLOVAKIA = {
-    {"Prague", 0.47, 0.53, 6}, {"Brno", 0.49, 0.51, 3}, {"Bratislava", 0.52, 0.49, 3},
-    {"Kosice", 0.55, 0.50, 3},
+    {"Prague", 0.4117, 0.4782, 6}, {"Brno", 0.4407, 0.4572, 3}, {"Bratislava", 0.4475, 0.4321, 3},
+    {"Kosice", 0.5034, 0.4460, 3},
   },
   TERRITORY_GEORGIA = {
-    {"Tbilisi", 0.88, 0.40, 5}, {"Batumi", 0.84, 0.39, 3}, {"Kutaisi", 0.86, 0.42, 3},
-    {"Yerevan", 0.88, 0.35, 3}, {"Baku", 0.92, 0.39, 3},
+    {"Tbilisi", 0.8215, 0.2792, 5}, {"Batumi", 0.7788, 0.2762, 3}, {"Kutaisi", 0.7936, 0.2917, 3},
+    {"Yerevan", 0.8177, 0.2425, 3}, {"Baku", 0.8900, 0.2476, 3},
   },
   TERRITORY_EGYPT = {
-    {"Cairo", 0.67, 0.10, 7}, {"Alexandria", 0.65, 0.12, 4}, {"Port Said", 0.69, 0.14, 3},
-    {"Luxor", 0.69, 0.06, 3},
-  },
-  TERRITORY_NUBIA = {
-    {"Khartoum", 0.72, 0.03, 5}, {"Omdurman", 0.73, 0.03, 3}, {"Aswan", 0.69, 0.05, 2},
+    {"Cairo", 0.6385, 0.0012, 7}, {"Alexandria", 0.6209, 0.0286, 4}, {"Port Said", 0.6527, 0.0301, 3},
   },
   TERRITORY_PHOENICIA = {
-    {"Beirut", 0.76, 0.24, 5}, {"Damascus", 0.78, 0.22, 4}, {"Jerusalem", 0.76, 0.19, 4},
-    {"Aleppo", 0.80, 0.27, 3}, {"Amman", 0.77, 0.17, 3},
-  },
-  TERRITORY_ARABIA = {
-    {"Riyadh", 0.84, 0.17, 5}, {"Mecca", 0.81, 0.13, 4}, {"Medina", 0.80, 0.15, 3},
-    {"Jeddah", 0.79, 0.13, 3}, {"Dammam", 0.87, 0.18, 3},
+    {"Beirut", 0.6961, 0.0922, 5}, {"Damascus", 0.7067, 0.0834, 4}, {"Jerusalem", 0.6920, 0.0423, 4},
+    {"Aleppo", 0.7185, 0.1484, 3}, {"Amman", 0.7018, 0.0465, 3},
   },
   TERRITORY_PERSIA = {
-    {"Tehran", 0.90, 0.28, 6}, {"Tabriz", 0.88, 0.35, 4}, {"Isfahan", 0.89, 0.23, 4},
-    {"Shiraz", 0.90, 0.20, 3}, {"Mashhad", 0.94, 0.32, 3},
+    {"Tehran", 0.9111, 0.1351, 6}, {"Tabriz", 0.8419, 0.1926, 4}, {"Isfahan", 0.9148, 0.0643, 4},
   },
   TERRITORY_BABYLON = {
-    {"Baghdad", 0.84, 0.27, 6}, {"Mosul", 0.83, 0.32, 3}, {"Basra", 0.83, 0.20, 3},
-    {"Babylon", 0.85, 0.25, 3},
+    {"Baghdad", 0.8161, 0.0795, 6}, {"Mosul", 0.7992, 0.1511, 3}, {"Basra", 0.8623, 0.0123, 3},
+    {"Babylon", 0.8165, 0.0605, 3},
   },
   TERRITORY_SUMERIA = {
-    {"Ur", 0.83, 0.18, 4}, {"Uruk", 0.84, 0.20, 3}, {"Eridu", 0.82, 0.17, 2},
+    {"Ur", 0.8392, 0.0229, 4}, {"Uruk", 0.8369, 0.0314, 3}, {"Eridu", 0.8358, 0.0195, 2},
   },
 }
 
@@ -170,7 +158,6 @@ local CIV_TO_TERR = {
   CIVILIZATION_HUNGARY = "TERRITORY_HUNGARY",
   CIVILIZATION_SERBIA = "TERRITORY_SERBIA",
   CIVILIZATION_STR_SERBIA = "TERRITORY_SERBIA",
-  CIVILIZATION_WW2_YUGOSLAVIA = "TERRITORY_YUGOSLAVIA",
   CIVILIZATION_MACEDON = "TERRITORY_MACEDON",
   CIVILIZATION_GREECE = "TERRITORY_GREECE",
   CIVILIZATION_BYZANTIUM = "TERRITORY_BYZANTIUM",
@@ -180,7 +167,6 @@ local CIV_TO_TERR = {
   CIVILIZATION_SWEDEN = "TERRITORY_SWEDEN",
   CIVILIZATION_GEORGIA = "TERRITORY_GEORGIA",
   CIVILIZATION_EGYPT = "TERRITORY_EGYPT",
-  CIVILIZATION_NUBIA = "TERRITORY_NUBIA",
   CIVILIZATION_TURKEY = "TERRITORY_TURKEY",
   CIVILIZATION_ROMANIA = "TERRITORY_ROMANIA",
   CIVILIZATION_BULGARIA = "TERRITORY_BULGARIA",
@@ -191,7 +177,6 @@ local CIV_TO_TERR = {
   CIVILIZATION_DENMARK = "TERRITORY_DENMARK",
   CIVILIZATION_FINLAND = "TERRITORY_FINLAND",
   CIVILIZATION_PHOENICIA = "TERRITORY_PHOENICIA",
-  CIVILIZATION_ARABIA = "TERRITORY_ARABIA",
   CIVILIZATION_PERSIA = "TERRITORY_PERSIA",
   CIVILIZATION_BABYLON = "TERRITORY_BABYLON",
   CIVILIZATION_SUMERIA = "TERRITORY_SUMERIA",
@@ -383,7 +368,6 @@ function WW2_ApplyAllTSL()
       BuildTerritory(p, terr)
     end
   end
-  WW2_RevealAllFog()
   print("[WW2 Terr] Done")
 end
 

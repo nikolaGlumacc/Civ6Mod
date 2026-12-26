@@ -1,7 +1,16 @@
--- Supply + Oil infrastructure (regional = whole city working radius)
+-- Supply + Oil infrastructure
+-- Oil Depot: empire-wide +1 Movement (MaxPlayerInstances = 1 so it never stacks per city).
+--            Oil debuff in WW2_OilMaintenance.lua hits every oil unit worldwide at 0 Oil.
+-- Supply Depot: regional (9-tile supply radius enforced by Lua/WW2_SupplyLines.lua).
+--               Units within a Supply Depot's range receive ABILITY_WW2_SUPPLY_DEPOT_BUFF.
+-- Supply Station: field supply hub (5-tile radius / seeds road network, Mine visual via ArtDefs).
 
 INSERT OR IGNORE INTO Types (Type, Kind) VALUES
-('BUILDING_WW2_SUPPLY_DEPOT', 'KIND_BUILDING');
+('BUILDING_WW2_SUPPLY_DEPOT', 'KIND_BUILDING'),
+('BUILDING_WW2_OIL_DEPOT', 'KIND_BUILDING'),
+('IMPROVEMENT_WW2_SUPPLY_STATION', 'KIND_IMPROVEMENT'),
+('ABILITY_WW2_SUPPLIED_FRONTLINE', 'KIND_ABILITY'),
+('ABILITY_WW2_SUPPLY_DEPOT_BUFF', 'KIND_ABILITY');
 
 INSERT OR IGNORE INTO Buildings (
   BuildingType, Name, Description,
@@ -16,55 +25,32 @@ INSERT OR IGNORE INTO Buildings (
   140, -1,
   2, 0, 'ADVISOR_CONQUEST',
   9
-);
-
-INSERT OR IGNORE INTO Building_YieldChanges (BuildingType, YieldType, YieldChange) VALUES
-('BUILDING_WW2_SUPPLY_DEPOT', 'YIELD_PRODUCTION', 3);
-
-INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-('WW2_SUPPLY_DEPOT_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN'),
-('WW2_SUPPLY_DEPOT_CS',   'MODIFIER_PLAYER_UNITS_ADJUST_COMBAT_STRENGTH');
-
-INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('WW2_SUPPLY_DEPOT_HEAL', 'Amount', '10'),
-('WW2_SUPPLY_DEPOT_HEAL', 'Type', 'ALL'),
-('WW2_SUPPLY_DEPOT_CS',   'Amount', '4');
-
-INSERT OR IGNORE INTO BuildingModifiers (BuildingType, ModifierId) VALUES
-('BUILDING_WW2_SUPPLY_DEPOT', 'WW2_SUPPLY_DEPOT_HEAL'),
-('BUILDING_WW2_SUPPLY_DEPOT', 'WW2_SUPPLY_DEPOT_CS');
-
-INSERT OR IGNORE INTO Types (Type, Kind) VALUES
-('BUILDING_WW2_OIL_DEPOT', 'KIND_BUILDING');
-
-INSERT OR IGNORE INTO Buildings (
-  BuildingType, Name, Description,
-  PrereqTech, PrereqDistrict, Cost, MaxPlayerInstances,
-  Maintenance, CitizenSlots, AdvisorType,
-  RegionalRange
-) VALUES (
+), (
   'BUILDING_WW2_OIL_DEPOT',
   'LOC_BUILDING_WW2_OIL_DEPOT_NAME',
   'LOC_BUILDING_WW2_OIL_DEPOT_DESCRIPTION',
   'TECH_REFINING', 'DISTRICT_CITY_CENTER',
-  180, -1,
+  180, 1,
   3, 0, 'ADVISOR_CONQUEST',
-  9
+  0
 );
 
 INSERT OR IGNORE INTO Building_YieldChanges (BuildingType, YieldType, YieldChange) VALUES
+('BUILDING_WW2_SUPPLY_DEPOT', 'YIELD_PRODUCTION', 3),
 ('BUILDING_WW2_OIL_DEPOT', 'YIELD_PRODUCTION', 2),
 ('BUILDING_WW2_OIL_DEPOT', 'YIELD_GOLD', 2);
 
+-- Remove old global Supply Depot / Supply Station modifiers (now regional via WW2_SupplyLines.lua)
+DELETE FROM BuildingModifiers WHERE BuildingType = 'BUILDING_WW2_SUPPLY_DEPOT' AND ModifierId IN ('WW2_SUPPLY_DEPOT_HEAL', 'WW2_SUPPLY_DEPOT_CS');
+DELETE FROM ImprovementModifiers WHERE ImprovementType = 'IMPROVEMENT_WW2_SUPPLY_STATION' AND ModifierId = 'WW2_SUPPLY_STATION_HEAL';
+
+-- Oil Depot: +1 Movement empire-wide (MaxPlayerInstances = 1 prevents stacking)
 INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
 ('WW2_OIL_DEPOT_MOVE', 'MODIFIER_PLAYER_UNITS_ADJUST_MOVEMENT');
 INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('WW2_OIL_DEPOT_MOVE', 'Amount', '1');
 INSERT OR IGNORE INTO BuildingModifiers (BuildingType, ModifierId) VALUES
 ('BUILDING_WW2_OIL_DEPOT', 'WW2_OIL_DEPOT_MOVE');
-
-INSERT OR IGNORE INTO Types (Type, Kind) VALUES
-('IMPROVEMENT_WW2_SUPPLY_STATION', 'KIND_IMPROVEMENT');
 
 INSERT OR IGNORE INTO Improvements (
   ImprovementType, Name, Description,
@@ -102,27 +88,27 @@ INSERT OR IGNORE INTO Improvement_YieldChanges (ImprovementType, YieldType, Yiel
 ('IMPROVEMENT_WW2_SUPPLY_STATION', 'YIELD_PRODUCTION', 1),
 ('IMPROVEMENT_WW2_SUPPLY_STATION', 'YIELD_GOLD', 1);
 
-INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-('WW2_SUPPLY_STATION_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN');
-INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('WW2_SUPPLY_STATION_HEAL', 'Amount', '3'),
-('WW2_SUPPLY_STATION_HEAL', 'Type', 'ALL');
-INSERT OR IGNORE INTO ImprovementModifiers (ImprovementType, ModifierId) VALUES
-('IMPROVEMENT_WW2_SUPPLY_STATION', 'WW2_SUPPLY_STATION_HEAL');
-
-INSERT OR IGNORE INTO Types (Type, Kind) VALUES
-('ABILITY_WW2_SUPPLIED_FRONTLINE', 'KIND_ABILITY');
-
+-- Unit abilities toggled regionally by Lua/WW2_SupplyLines.lua
 INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_WW2_SUPPLIED_FRONTLINE',
  'LOC_WW2_SUPPLIED_FRONTLINE_NAME',
- 'LOC_WW2_SUPPLIED_FRONTLINE_DESCRIPTION');
+ 'LOC_WW2_SUPPLIED_FRONTLINE_DESCRIPTION'),
+('ABILITY_WW2_SUPPLY_DEPOT_BUFF',
+ 'LOC_WW2_SUPPLY_DEPOT_BUFF_NAME',
+ 'LOC_WW2_SUPPLY_DEPOT_BUFF_DESCRIPTION');
 
 INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-('WW2_SUPPLIED_FRONTLINE_COMBAT', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH');
+('WW2_SUPPLIED_FRONTLINE_COMBAT', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH'),
+('WW2_DEPOT_BUFF_HEAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN'),
+('WW2_DEPOT_BUFF_CS',   'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH');
 
 INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('WW2_SUPPLIED_FRONTLINE_COMBAT', 'Amount', '3');
+('WW2_SUPPLIED_FRONTLINE_COMBAT', 'Amount', '3'),
+('WW2_DEPOT_BUFF_HEAL', 'Amount', '10'),
+('WW2_DEPOT_BUFF_HEAL', 'Type',   'ALL'),
+('WW2_DEPOT_BUFF_CS',   'Amount', '4');
 
 INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
-('ABILITY_WW2_SUPPLIED_FRONTLINE', 'WW2_SUPPLIED_FRONTLINE_COMBAT');
+('ABILITY_WW2_SUPPLIED_FRONTLINE', 'WW2_SUPPLIED_FRONTLINE_COMBAT'),
+('ABILITY_WW2_SUPPLY_DEPOT_BUFF',  'WW2_DEPOT_BUFF_HEAL'),
+('ABILITY_WW2_SUPPLY_DEPOT_BUFF',  'WW2_DEPOT_BUFF_CS');
